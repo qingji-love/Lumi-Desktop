@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><DefaultItemExcludes>$(DefaultItemExcludes);素材源档/**;离线安装/InnoSetup/**</DefaultItemExcludes>
+<TargetFramework>net8.0-windows</TargetFramework><Version>1.00.1</Version><OutputType>WinExe</OutputType><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+<AssemblyTitle>小龙娘管家</AssemblyTitle><Product>小龙娘管家</Product><Description>小龙娘管家 · 银河余音</Description>
+<ApplicationIcon>Lumi.ico</ApplicationIcon>
+<ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+</PropertyGroup>
+<ItemGroup>
+  <EmbeddedResource Include="Wellness.ps1"/>
+  <EmbeddedResource Include="catalog.json"/>
+  <EmbeddedResource Include="dragon.png"/>
+  <EmbeddedResource Include="IceGem.png" LogicalName="Lumi.IceGem"/>
+  <EmbeddedResource Include="Dial.png" LogicalName="Lumi.Dial"/>
+  <EmbeddedResource Include="StarDisc.png" LogicalName="Lumi.StarDisc"/>
+  <EmbeddedResource Include="StarIdle.cel" LogicalName="Lumi.StarIdle"/>
+  <EmbeddedResource Include="air.png"/>
+  <EmbeddedResource Include="daily.png"/>
+  <EmbeddedResource Include="book.png;cake.png;morning.png"/>
+  <EmbeddedResource Include="strawberry.anim" Condition="Exists('strawberry.anim')" />
+  <EmbeddedResource Include="Assets\gemini_idle.png;Assets\gemini_air.png;Assets\gemini_daily.png;Assets\gemini_book.png;Assets\gemini_cake.png;Assets\gemini_morning.png"/>
+  <EmbeddedResource Include="Assets\rig_lumi_idle.zip;Assets\rig_lumi_air.zip;Assets\rig_gemini_idle.zip;Assets\rig_gemini_air.zip"/>
+</ItemGroup>
+<ItemGroup>
+  <Content Include="Assets/Nocturne-VI.mp4" Link="Nocturne-VI.mp4" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  <Content Include="Assets/Nocturne-VI.png" Link="Nocturne-VI.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  <Content Include="Prism.cel;Prism.jpg;Lucide-LICENSE.txt;使用说明.txt;SimpleIcons-LICENSE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+</ItemGroup>
+</Project>

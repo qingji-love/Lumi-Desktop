@@ -1,0 +1,10 @@
+* text=auto
+*.cs text eol=crlf
+*.ps1 text eol=crlf
+*.cel binary
+*.anim binary
+*.lumiskin binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.ico binary
