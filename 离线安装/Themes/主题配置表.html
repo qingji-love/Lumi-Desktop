@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>银河余音 · 主题配置表</title>
+<style>body{background:#101a2c;color:#e6efff;font:16px/1.75 "Microsoft YaHei",sans-serif;max-width:960px;margin:auto;padding:5vw}h1{font-size:36px;margin:8px 0}h2{margin:40px 0 8px}small,code,a,th{color:#99d6ff}table{border-collapse:collapse;width:100%}td,th{padding:12px;text-align:left;border-bottom:1px solid #344764;vertical-align:top}td:first-child{white-space:nowrap}pre{background:#192a44;padding:22px;overflow:auto}a{margin-right:20px}details{margin-top:30px}summary{cursor:pointer} @media print{body,code,small,th,a{color:black;background:white}pre{background:white}tr{break-inside:avoid}}</style>
+<small>LUMI　 /　 THEME V1　 ·　 1.00.1</small><h1>整套主题配置表</h1>
+<a href="示例.lumiskin" download>保存示例包 ↓</a><a href="#levels">四级接口</a><a href="#files">素材清单</a><a href="#json">配置模板</a><a href="#routes">功能索引</a>
+<p>复制同目录的「示例.lumiskin」，将副本改成 .zip 并解压。替换图片、编辑 theme.json，选中文件本身压缩为 ZIP，根目录直接放清单。扩展名可用 .lumiskin 或 .zip。</p>
+<p>在「换肤与角色 → 一键整套换肤」中导入，检查封面和角色，再点「保存并应用」。进入各级菜单验收。切回原角色并保存即可恢复原主题。普通角色导出只包含角色素材，完整主题请保留制作源包。</p>
+<h2 id="levels">01　四级接口与留白</h2><p>v1 只读取素材和参数。下表是宿主保留的功能接口，创作者无需编写按钮或脚本。请勿将仿真按钮、表格文字或警告画进背景。背景按比例铺满，边缘会裁切，建议使用 1920 × 1080 并预留 10% 安全边距。</p>
+<table><tr><th>层级</th><th>可配置区域</th><th>必须保留的交互（管家绘制）</th></tr>
+<tr><td>L1 封面</td><td>cover、pet、music、标题和签名。左侧留出文字区。</td><td>空白处唤出仪表盘、搜索、聊天、提醒、换肤、设置、窗口控制、音乐、纯壁纸、全屏。</td></tr>
+<tr><td>L2 仪表盘</td><td>menu.png、orbitSpeed。中央宝石和环形按钮区保持清爽。</td><td>体检 health、文件 files、工具 tools、守护 guard、网络 aid、商店 market。保留全部功能、返回、静音和键盘操作。</td></tr>
+<tr><td>L3 功能页</td><td>work.png、veil。概览页右侧 60% 和列表页下方 70% 避免复杂纹理。</td><td>上一级、页签、标题、搜索、操作区、进度与结果。扫描、删除、修复等确认流程由管家控制。</td></tr>
+<tr><td>L4 信息浮窗</td><td>detail.png 在浮窗后方，accent 控制边框。中间留空。</td><td>关闭或 Esc 返回父页。hardware → health 保留复制功能，journal → well 保留日志列表，repair → aid 保留范围提示和确认。</td></tr></table>
+<h2 id="files">02　文件清单</h2><table><tr><th>根目录文件</th><th>是否必需</th><th>规则</th></tr>
+<tr><td>theme.json</td><td>必需</td><td>UTF-8，最多 32 KiB。下方字段全部必填。</td></tr>
+<tr><td>pet.png / pet.lumipet</td><td>二选一</td><td>透明角色图或现有动作包。可先在管家中导出角色，改名 pet.lumipet，保留内部 pet.json 和动作素材。</td></tr>
+<tr><td>cover.png / cover.mp4</td><td>可选其一</td><td>静态封面或动态壁纸。省略使用内置封面。</td></tr>
+<tr><td>music.mp3</td><td>可选</td><td>替换视频原声。请使用有授权的音频。</td></tr>
+<tr><td>menu.png / work.png / detail.png</td><td>各自可选</td><td>二、三、四级叠加图，建议透明 PNG。省略时沿用壁纸。动效由管家渲染，v1 不加载自定义代码。</td></tr></table>
+<p>文件名区分大小写，不放目录、额外文件或重复项。解压总量 ≤ 1 GiB，独立 PNG ≤ 32 MiB 且长边 ≤ 8192 像素，其他单文件 ≤ 768 MiB，角色包另按原格式校验。仅导入可信来源的主题。</p>
+<h2 id="json">03　theme.json 模板</h2><pre>{
+  "version": 1,
+  "name": "星澜",
+  "brand": "星澜管家",
+  "title": "ASTRA",
+  "lines": "{问候}，主人。\n今天想去看哪颗星？",
+  "accent": "#B8A4FF",
+  "orbitSpeed": 1.8,
+  "veil": 0.44
+}</pre>
+<p>version 固定为 1。name 昵称最多 16 个字符，brand 管家名和 title 首页大字各最多 24 个字符，lines 最多 4000 个字符，用 <code>\n</code> 分行。{问候} 随时间变化。Windows 程序名保持 Lumi.exe。</p>
+<p>accent 使用 #RRGGBB。orbitSpeed 为每秒 0–8 度，0 停止圆盘自动巡航。veil 为三级背景遮罩不透明度，范围 0.25–0.65。系统关闭动画时以系统偏好为准。</p>
+<h2>04　桌宠对话气泡</h2><p>沿用角色头像、昵称、说话性格和 accent 高光。可在包根目录放 chat.png 作为消息区底图。以下可选字段写入 theme.json，省略时使用默认值。旧主题无需修改。</p>
+<table><tr><th>字段</th><th>默认值</th><th>范围</th></tr><tr><td>chatPanel / chatText</td><td>#101D35 / #EAF4FF</td><td>面板与文字颜色，#RRGGBB，请保证对比度</td></tr><tr><td>chatOpacity / chatRadius</td><td>0.94 / 21</td><td>0.8–1 / 整数 0–30</td></tr><tr><td>chatFont / chatSize</td><td>Microsoft YaHei UI / 14</td><td>Microsoft YaHei UI、SimSun、SimHei、KaiTi，字号 12–17</td></tr><tr><td>chatMotion</td><td>true</td><td>布尔值，关闭后取消浮现、思考动画和普通回复打字动效</td></tr></table>
+<p>图片、截图、预览、移除、发送、设置、关闭和风险处理由宿主保留。主题不能配置模型、密钥或上传目标。</p>
+<h2 id="routes">05　功能索引</h2><p>以下标识供对照和验收，不写入配置文件。更新主题时请逐项检查文字可读性、键盘焦点和返回路径。</p><table><tr><th>层级</th><th>标识</th><th>功能</th></tr><tr><td>L3</td><td><code>health</code></td><td>电脑体检室</td></tr><tr><td>L3</td><td><code>well</code></td><td>健康管理</td></tr><tr><td>L3</td><td><code>procs</code></td><td>进程与资源</td></tr><tr><td>L3</td><td><code>files</code></td><td>文件小助手</td></tr><tr><td>L3</td><td><code>market</code></td><td>软件商店</td></tr><tr><td>L3</td><td><code>tools</code></td><td>系统工具箱</td></tr><tr><td>L3</td><td><code>guard</code></td><td>安全守护</td></tr><tr><td>L3</td><td><code>clean</code></td><td>病毒查杀</td></tr><tr><td>L3</td><td><code>netperm</code></td><td>网络权限</td></tr><tr><td>L3</td><td><code>inbox</code></td><td>入站提醒</td></tr><tr><td>L3</td><td><code>aid</code></td><td>网络急救箱</td></tr><tr><td>L4</td><td><code>repair</code></td><td>网络修复</td></tr><tr><td>L3</td><td><code>drivers</code></td><td>离线驱动</td></tr><tr><td>L3</td><td><code>large</code></td><td>大文件</td></tr><tr><td>L3</td><td><code>repeat</code></td><td>重复文件</td></tr><tr><td>L3</td><td><code>cache</code></td><td>软件缓存</td></tr><tr><td>L3</td><td><code>wechat</code></td><td>微信与 QQ</td></tr><tr><td>L3</td><td><code>move</code></td><td>搬家与恢复</td></tr><tr><td>L3</td><td><code>vault</code></td><td>清理暂存区</td></tr><tr><td>L3</td><td><code>startup</code></td><td>开机启动项</td></tr><tr><td>L3</td><td><code>popup</code></td><td>广告弹窗拦截</td></tr><tr><td>L4</td><td><code>journal</code></td><td>系统日志</td></tr><tr><td>L4</td><td><code>hardware</code></td><td>硬件概览</td></tr><tr><td>L3</td><td><code>unlock</code></td><td>文件粉碎与解锁</td></tr><tr><td>L3</td><td><code>general</code></td><td>陪伴设置</td></tr><tr><td>L3</td><td><code>actions</code></td><td>自主动作</td></tr><tr><td>L3</td><td><code>guard-settings</code></td><td>接收守护</td></tr><tr><td>L3</td><td><code>model</code></td><td>AI 设置</td></tr><tr><td>L3</td><td><code>updates</code></td><td>软件更新</td></tr><tr><td>L3</td><td><code>uninstall</code></td><td>卸载管理</td></tr><tr><td>全局</td><td><code>chat</code></td><td>和龙龙聊聊</td></tr><tr><td>全局</td><td><code>alerts</code></td><td>系统安全提醒</td></tr><tr><td>全局</td><td><code>gentle</code></td><td>贴心守护模式</td></tr><tr><td>全局</td><td><code>light</code></td><td>点击星辉</td></tr><tr><td>全局</td><td><code>skins</code></td><td>换肤与角色</td></tr></table></html>
