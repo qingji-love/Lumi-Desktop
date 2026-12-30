@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+  <TargetFramework>net8.0-windows</TargetFramework>
+  <RootNamespace>Lumi</RootNamespace>
+  <Version>1.1.0</Version>
+  <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+  <ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+</PropertyGroup>
+<ItemGroup>
+  <Compile Include="../*.cs" Exclude="../ActionPreview.cs;../Adventure.cs;../FramePet.cs;../FramePetCheck.cs;../Life.cs;../Nest.cs;../NocturneBackdrop.cs;../OrbitCheck.cs;../OrbitFinder.cs;../OrbitHome.cs;../OrbitPassage.cs;../OrbitSamples.cs;../OrbitShell.cs;../PackCheck.cs;../PetArchive.cs;../PetUi.cs;../Preferences.cs;../Program.cs;../SectorMenu.cs;../SkinBook.cs;../Starlight.cs;../ThemePack.cs;../ThemeStyle.cs;../Wardrobe.cs;../Whisper.cs"/>
+  <EmbeddedResource Include="../Wellness.ps1" Link="Wellness.ps1"/>
+  <EmbeddedResource Include="../catalog.json" Link="catalog.json"/>
+  <EmbeddedResource Include="../dragon.png" Link="dragon.png"/>
+  <EmbeddedResource Include="../IceGem.png" Link="IceGem.png" LogicalName="Lumi.IceGem"/>
+  <EmbeddedResource Include="../Dial.png" Link="Dial.png" LogicalName="Lumi.Dial"/>
+  <EmbeddedResource Include="../StarDisc.png" Link="StarDisc.png" LogicalName="Lumi.StarDisc"/>
+  <EmbeddedResource Include="../StarIdle.cel" Link="StarIdle.cel" LogicalName="Lumi.StarIdle"/>
+  <EmbeddedResource Include="../air.png" Link="air.png"/>
+  <EmbeddedResource Include="../daily.png" Link="daily.png"/>
+  <EmbeddedResource Include="../book.png" Link="book.png"/>
+  <EmbeddedResource Include="../cake.png" Link="cake.png"/>
+  <EmbeddedResource Include="../morning.png" Link="morning.png"/>
+  <EmbeddedResource Include="../strawberry.anim" Link="strawberry.anim" Condition="Exists('../strawberry.anim')" />
+  <EmbeddedResource Include="../Assets/gemini_idle.png" Link="Assets/gemini_idle.png"/>
+  <EmbeddedResource Include="../Assets/gemini_air.png" Link="Assets/gemini_air.png"/>
+  <EmbeddedResource Include="../Assets/gemini_daily.png" Link="Assets/gemini_daily.png"/>
+  <EmbeddedResource Include="../Assets/gemini_book.png" Link="Assets/gemini_book.png"/>
+  <EmbeddedResource Include="../Assets/gemini_cake.png" Link="Assets/gemini_cake.png"/>
+  <EmbeddedResource Include="../Assets/gemini_morning.png" Link="Assets/gemini_morning.png"/>
+  <EmbeddedResource Include="../Assets/rig_lumi_idle.zip" Link="Assets/rig_lumi_idle.zip"/>
+  <EmbeddedResource Include="../Assets/rig_lumi_air.zip" Link="Assets/rig_lumi_air.zip"/>
+  <EmbeddedResource Include="../Assets/rig_gemini_idle.zip" Link="Assets/rig_gemini_idle.zip"/>
+  <EmbeddedResource Include="../Assets/rig_gemini_air.zip" Link="Assets/rig_gemini_air.zip"/>
+</ItemGroup>
+</Project>

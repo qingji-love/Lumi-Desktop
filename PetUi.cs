@@ -127,6 +127,7 @@ sealed partial class Pet {
   menu.Font=new Font("Microsoft YaHei UI",10);
   var title=menu.Items.Add("打开小龙娘管家",null,(_,_)=>OpenNest());
   var chat=menu.Items.Add("和龙龙聊聊 · 待处理提醒",null,(_,_)=>Talk());
+  if(KiyohimeRuntime.Installed)menu.Items.Add("切换至清姬 · 专属主题",null,(_,_)=>KiyohimeRuntime.Resume());
   menu.Items.Add("换肤与角色…",null,(_,_)=>{OpenNest();nest.ShowWardrobe();});
   menu.Items.Add("演示头顶安全提醒",null,(_,_)=>DemoNotice());
   var gentle=new ToolStripMenuItem(GentleMode.Label){ToolTipText=GentleMode.Hint,CheckOnClick=false};

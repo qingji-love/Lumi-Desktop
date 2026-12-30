@@ -25,4 +25,8 @@
   <Content Include="Assets/Nocturne-VI.png" Link="Nocturne-VI.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
   <Content Include="Prism.cel;Prism.jpg;Lucide-LICENSE.txt;使用说明.txt;SimpleIcons-LICENSE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
 </ItemGroup>
+<ItemGroup>
+  <Compile Remove="Kiyohime/**/*.cs"/>
+  <ProjectReference Include="Kiyohime/Kiyohime.csproj" Aliases="sea" />
+</ItemGroup>
 </Project>

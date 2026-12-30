@@ -1,8 +1,8 @@
-﻿[Setup]
+[Setup]
 AppId={{EA4D5A10-4162-4E57-B63C-F5BC9014F3C2}
 AppName=小龙娘管家
 AppVersion={#AppVer}
-AppVerName=小龙娘管家 · 银河余音 {#AppVer}
+AppVerName=小龙娘管家 · 银河余音 {#AppVer} · 清姬专属适配
 VersionInfoVersion={#AppVer}.0
 DefaultDirName={localappdata}\Programs\Lumi
 PrivilegesRequired=lowest
@@ -16,7 +16,7 @@ WizardStyle=modern
 LicenseFile=分发协议.txt
 SetupIconFile=..\Lumi.ico
 UninstallDisplayIcon={app}\Lumi.exe
-OutputBaseFilename=Lumi-{#AppVer}-Public-Setup-x64
+OutputBaseFilename=Lumi-{#AppVer}-Kiyohime-Setup-x64
 Compression=zip/1
 SolidCompression=no
 SetupLogging=no
@@ -26,7 +26,7 @@ RestartApplications=no
 [Languages]
 Name: "zhcn"; MessagesFile: "compiler:Default.isl,ChineseSimplified.isl"
 [Messages]
-WelcomeLabel1=欢迎安装小龙娘管家
+WelcomeLabel1=欢迎安装小龙娘管家 · 清姬专属适配
 WelcomeLabel2=银河余音  {#AppVer}  ·  Windows x64 分发版%n%n已含运行环境，无需联网安装。可选离线查杀和接收守护。请保留系统安全软件。%n%n升级或修复前，请先退出桌宠和接收守护。
 WizardLicense=使用协议与防护范围
 WizardSelectTasks=扫描组件与启动选项
@@ -41,6 +41,8 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\LICENSES\MIT.txt"; DestDir: "{app}\LICENSES"; Flags: ignoreversion
 Source: "..\LICENSES\CC-BY-NC-SA-4.0.txt"; DestDir: "{app}\LICENSES"; Flags: ignoreversion
+Source: "Themes\主题导入规则.html"; DestDir: "{app}\Themes"; Flags: ignoreversion
+Source: "Themes\桌宠导入规则.html"; DestDir: "{app}\Themes"; Flags: ignoreversion
 Source: "Themes\主题配置表.html"; DestDir: "{app}\Themes"; Flags: ignoreversion
 Source: "Themes\示例.lumiskin"; DestDir: "{app}\Themes"; Flags: ignoreversion
 Source: "engine\yr.exe"; DestDir: "{app}\engine"; Tasks: scanner; Flags: ignoreversion

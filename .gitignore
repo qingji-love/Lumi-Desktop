@@ -65,3 +65,9 @@
 !/LICENSES/CC-BY-NC-SA-4.0.txt
 
 /Assets/Nocturne-VI.mp4
+!/Kiyohime/
+/Kiyohime/*
+!/Kiyohime/*.cs
+!/Kiyohime/Kiyohime.csproj
+!/离线安装/Themes/主题导入规则.html
+!/离线安装/Themes/桌宠导入规则.html

@@ -73,6 +73,14 @@ sealed partial class Nest {
   themeCache.Add(temp);var file=dialog.FileName;
   ClosePetStage();savingSkin=true;sheet.IsEnabled=false;sourceNote.Text="正在检查主题素材…";
   try{
+   if(await Task.Run(()=>KiyohimeRuntime.IsBundle(file))){
+    if(!IsLoaded||editing==null||Moving)return;
+    if(W.MessageBox.Show("清姬主题专属定制 · 包含昼夜壁纸、折扇、语音与互动桌宠。应用后管家将自动重启，当前未保存的预览会关闭。可随时切回原主题。","清姬 · 浮光海风",W.MessageBoxButton.OKCancel)!=W.MessageBoxResult.OK)return;
+    sourceNote.Text="正在校验并安装清姬专属资源…";
+    await Task.Run(()=>KiyohimeRuntime.Install(file));
+    if(IsLoaded&&editing!=null)KiyohimeRuntime.Activate();
+    return;
+   }
    var current=editing.Current;
    var role=await Task.Run(()=>ReadTheme(file,temp,current));
    if(!IsLoaded||editing==null)return;

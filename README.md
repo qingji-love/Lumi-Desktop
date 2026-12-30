@@ -8,6 +8,17 @@
 
 [下载安装包 · Windows x64](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-1.1.0-Public-Setup-x64.exe)　｜　[完整源码与素材](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-Desktop-1.1.0-full.zip)
 
+## 1.1.0 清姬主题专属适配
+
+[适配版安装包](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0-kiyohime/Lumi-1.1.0-Kiyohime-Setup-x64.exe) · [完整主题 ZIP](https://github.com/qingji-love/Lumi-Kiyohime/releases/download/v1.1.0-kiyohime/Lumi-Kiyohime-Complete-1.1.0.zip) · [视频与安装指南](https://github.com/qingji-love/Lumi-Kiyohime)
+
+1. 退出管家并安装适配版。首次运行仍使用原有银河余音或你之前的主题。
+2. 打开「换肤与角色 → 导入主题」，选择下载好的完整 ZIP 并确认。约需 1 GB 空闲空间，保留原压缩包，勿重新打包。管家会自动重启。
+3. 首页可点语音、牵绊、再临、闲谈和生日。点击封面进入近景，再点展开折扇。昼夜默认在 06:00 和 18:00 切换，可在主题外观中手动调整。
+4. 右击桌宠选择「切回银河余音」恢复原有主题与角色。以后可在同一菜单中重新启用清姬。
+
+清姬专属界面由主程序内的独立模块提供，只识别本次完整包。包内只有配置与媒体，不加载外部程序。原版 v1.1.0 及通用 ZIP 导入方式保留。编译本分支时请使用本分支源码，并按下文补齐原版壁纸素材。
+
 ## 1.1.0 更新
 
 - 在「换肤与角色」中导出独立主题 ZIP，分享界面、背景和音乐，保留自己的角色和签名。导入独立主题会预览在当前角色上，旧版整套主题仍可导入。

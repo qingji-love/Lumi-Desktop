@@ -88,6 +88,7 @@ sealed partial class Nest {
         Put(pack,KeyButton("仅导出外观和音乐，不含角色与签名",Type("导出主题",13,Ice),ExportTheme,99,34),6);
         Put(pack,KeyButton("配置表与主题包示例",Type("主题配置表 ↗",13,Ice),ThemeGuide,126,34),8);
         Put(form,Type("导出不含角色与签名。导入后点「保存并应用」。",12,Dim),0,0,0,10);
+        if(KiyohimeRuntime.Installed)Put(form,KeyButton("切换清姬专属主题",Type("切换至清姬 · 专属主题",14,Ice),KiyohimeRuntime.Resume,212,34));
         Closed+=(_,_)=>ClearThemes();
         var roles=Put(form,new U.Grid());
         var meta=Put(roles,Line());meta.HorizontalAlignment=H.Left;

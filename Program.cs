@@ -1,3 +1,5 @@
+extern alias sea;
+global using KiyohimeRuntime=sea::KiyohimeRuntime;
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 using System.Drawing.Imaging;
@@ -149,6 +151,11 @@ sealed partial class Pet : Form {
   if(NetworkRepair.TryHandle(args))return;
   if(GentleMode.Handle(args))return;
   ApplicationConfiguration.Initialize();
+  if(args.Length==3&&args[0]=="--kiyohime-check"&&args[1]=="--sea-check"){
+   try{KiyohimeRuntime.Check(args[2]);}
+   catch(Exception e){File.WriteAllText("kiyohime-error.txt",e.ToString());Environment.ExitCode=1;}
+   return;
+  }
   if(args.Contains("--gentle-test")){try{GentleMode.Test();}catch(Exception e){File.WriteAllText("gentle-error.txt",e.ToString());Environment.ExitCode=1;}return;}
   if(args.Contains("--alert-preview")){SentinelBubble.Preview();return;}
   if(args.Contains("--protection-test")){try{ProtectionInbox.Test();}catch(Exception e){File.WriteAllText("protection-error.txt",e.ToString());Environment.ExitCode=1;}return;}
@@ -198,12 +205,18 @@ sealed partial class Pet : Form {
    return;
   }
   using var request=new EventWaitHandle(false,EventResetMode.AutoReset,showName);
-  using var pet=new Pet();
+  using var pet=KiyohimeRuntime.Active?KiyohimeRuntime.Create():new Pet();
+  KiyohimeRuntime.Host=pet;
   var listener=ThreadPool.RegisterWaitForSingleObject(request,(_,_)=>{
-   try{if(pet.IsHandleCreated&&!pet.IsDisposed)pet.BeginInvoke(new Action(()=>{if(!pet.stopping)pet.OpenNest();}));}
+   try{if(pet.IsHandleCreated&&!pet.IsDisposed)pet.BeginInvoke(new Action(()=>{if(pet is Pet classic){if(!classic.stopping)classic.OpenNest();}else KiyohimeRuntime.ShowHome();}));}
    catch(InvalidOperationException){}
   },null,Timeout.Infinite,false);
   try{Application.Run(pet);}finally{listener.Unregister(null);}
+  if(KiyohimeRuntime.Switching){
+   request.Dispose();
+   mutex.Dispose();
+   Process.Start(new ProcessStartInfo(Application.ExecutablePath,"--home"){WorkingDirectory=AppContext.BaseDirectory});
+  }
  }
 }
 static class Preview{
