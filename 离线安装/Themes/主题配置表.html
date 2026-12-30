@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>银河余音 · 主题配置表</title>
 <style>body{background:#101a2c;color:#e6efff;font:16px/1.75 "Microsoft YaHei",sans-serif;max-width:960px;margin:auto;padding:5vw}h1{font-size:36px;margin:8px 0}h2{margin:40px 0 8px}small,code,a,th{color:#99d6ff}table{border-collapse:collapse;width:100%}td,th{padding:12px;text-align:left;border-bottom:1px solid #344764;vertical-align:top}td:first-child{white-space:nowrap}pre{background:#192a44;padding:22px;overflow:auto}a{margin-right:20px}details{margin-top:30px}summary{cursor:pointer} @media print{body,code,small,th,a{color:black;background:white}pre{background:white}tr{break-inside:avoid}}</style>
-<small>LUMI　 /　 THEME V1　 ·　 1.00.1</small><h1>整套主题配置表</h1>
+<small>LUMI　 /　 THEME V1　 ·　 1.1.0</small><h1>主题配置表</h1>
 <a href="示例.lumiskin" download>保存示例包 ↓</a><a href="#levels">四级接口</a><a href="#files">素材清单</a><a href="#json">配置模板</a><a href="#routes">功能索引</a>
 <p>复制同目录的「示例.lumiskin」，将副本改成 .zip 并解压。替换图片、编辑 theme.json，选中文件本身压缩为 ZIP，根目录直接放清单。扩展名可用 .lumiskin 或 .zip。</p>
-<p>在「换肤与角色 → 一键整套换肤」中导入，检查封面和角色，再点「保存并应用」。进入各级菜单验收。切回原角色并保存即可恢复原主题。普通角色导出只包含角色素材，完整主题请保留制作源包。</p>
+<p>在「换肤与角色 → 导入主题」中导入，检查封面和角色，再点「保存并应用」。进入各级菜单验收。切回原角色并保存即可恢复原主题。「导出主题」生成不含角色与签名的 ZIP。省略角色时不需要 name 和 lines，导入后保留当前角色和签名。</p>
 <h2 id="levels">01　四级接口与留白</h2><p>v1 只读取素材和参数。下表是宿主保留的功能接口，创作者无需编写按钮或脚本。请勿将仿真按钮、表格文字或警告画进背景。背景按比例铺满，边缘会裁切，建议使用 1920 × 1080 并预留 10% 安全边距。</p>
 <table><tr><th>层级</th><th>可配置区域</th><th>必须保留的交互（管家绘制）</th></tr>
 <tr><td>L1 封面</td><td>cover、pet、music、标题和签名。左侧留出文字区。</td><td>空白处唤出仪表盘、搜索、聊天、提醒、换肤、设置、窗口控制、音乐、纯壁纸、全屏。</td></tr>
@@ -12,9 +12,9 @@
 <tr><td>L4 信息浮窗</td><td>detail.png 在浮窗后方，accent 控制边框。中间留空。</td><td>关闭或 Esc 返回父页。hardware → health 保留复制功能，journal → well 保留日志列表，repair → aid 保留范围提示和确认。</td></tr></table>
 <h2 id="files">02　文件清单</h2><table><tr><th>根目录文件</th><th>是否必需</th><th>规则</th></tr>
 <tr><td>theme.json</td><td>必需</td><td>UTF-8，最多 32 KiB。下方字段全部必填。</td></tr>
-<tr><td>pet.png / pet.lumipet</td><td>二选一</td><td>透明角色图或现有动作包。可先在管家中导出角色，改名 pet.lumipet，保留内部 pet.json 和动作素材。</td></tr>
-<tr><td>cover.png / cover.mp4</td><td>可选其一</td><td>静态封面或动态壁纸。省略使用内置封面。</td></tr>
-<tr><td>music.mp3</td><td>可选</td><td>替换视频原声。请使用有授权的音频。</td></tr>
+<tr><td>pet.png / pet.lumipet</td><td>可选其一</td><td>透明角色图或现有动作包。可先在管家中导出角色，改名 pet.lumipet，保留内部 pet.json 和动作素材。</td></tr>
+<tr><td>cover.png / jpg / jpeg / bmp / mp4 / wmv</td><td>可选其一</td><td>静态封面或动态壁纸。省略使用内置封面。</td></tr>
+<tr><td>music.mp3 / wav / m4a / wma</td><td>可选</td><td>替换视频原声。请使用有授权的音频。</td></tr>
 <tr><td>menu.png / work.png / detail.png</td><td>各自可选</td><td>二、三、四级叠加图，建议透明 PNG。省略时沿用壁纸。动效由管家渲染，v1 不加载自定义代码。</td></tr></table>
 <p>文件名区分大小写，不放目录、额外文件或重复项。解压总量 ≤ 1 GiB，独立 PNG ≤ 32 MiB 且长边 ≤ 8192 像素，其他单文件 ≤ 768 MiB，角色包另按原格式校验。仅导入可信来源的主题。</p>
 <h2 id="json">03　theme.json 模板</h2><pre>{
