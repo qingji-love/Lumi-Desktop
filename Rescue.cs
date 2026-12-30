@@ -24,7 +24,7 @@ sealed partial class Rescue:C.UserControl{
  readonly C.Button scan;
  public Rescue(){
   Content=W.Markup.XamlReader.Parse("""
-  <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="810" Margin="0,0,0,0" TextElement.Foreground="#F1F6FF">
+  <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" MaxWidth="850" Margin="0,0,0,0" TextElement.Foreground="#F1F6FF">
    <DockPanel Height="70">
     <Button Margin="0,0,16,0" x:Name="scan" Content="重新识别" DockPanel.Dock="Right" Height="39" Background="#1F8ECBFF" BorderBrush="#73B2DCFF" Foreground="White"/>
     <TextBlock Text="断网救援" Foreground="White" VerticalAlignment="Center" Margin="18,0,0,0" FontWeight="Bold" FontSize="25"/>
@@ -60,7 +60,7 @@ sealed partial class Rescue:C.UserControl{
     <Button x:Name="manager" Content="设备管理器"/>
     <Button x:Name="folder" Content="打开驱动目录" Margin="10,0"/>
     <Button x:Name="copy" Content="复制路径"/>
-    <TextBlock x:Name="status" Width="435" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="#BCCDE6"/>
+    <TextBlock x:Name="status" Width="365" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="#BCCDE6"/>
    </StackPanel>
   </StackPanel>
   """);

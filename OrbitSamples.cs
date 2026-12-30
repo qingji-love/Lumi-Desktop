@@ -13,7 +13,7 @@ sealed partial class Nest {
     static readonly W.Style glassAction=(W.Style)W.Markup.XamlReader.Parse("""
     <Style xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" TargetType="Button">
       <Setter Property="Foreground" Value="#EBF2F7FF"/><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
-      <Setter Property="Padding" Value="11,5"/><Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="FontSize" Value="15"/><Setter Property="Padding" Value="9,6"/><Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
        <Border CornerRadius="17" x:Name="line" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
@@ -52,7 +52,7 @@ sealed partial class Nest {
         desk.Children.Add(sampleNav);
         root.Resources[typeof(U.Button)]=glassAction;
         W.Documents.Typography.SetNumeralAlignment(root,W.FontNumeralAlignment.Tabular);
-        At<U.Grid>("pageBody").Effect=new M.Effects.DropShadowEffect{ShadowDepth=1,BlurRadius=4,Opacity=.78};
+        M.TextOptions.SetTextFormattingMode(root,M.TextFormattingMode.Display);
         foreach(var view in new U.UserControl[]{aid,processes}){
             view.Resources[typeof(U.Button)]=glassAction;
             view.HorizontalContentAlignment=H.Stretch;view.VerticalContentAlignment=V.Stretch;

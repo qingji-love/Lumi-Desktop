@@ -23,16 +23,16 @@ static class Easy{
     new System.Windows.Media.Animation.LinearDoubleKeyFrame(1,TimeSpan.FromMilliseconds(delay+195))}});
  }
 
- public static C.TextBlock Text(string s,double size=14,bool bold=false,string color="#F1F6FF")=>new(){Text=s,FontSize=size,FontWeight=bold?W.FontWeights.Bold:W.FontWeights.Normal,Foreground=(M.Brush)new M.BrushConverter().ConvertFromString(color),VerticalAlignment=W.VerticalAlignment.Center,TextTrimming=W.TextTrimming.CharacterEllipsis,ToolTip=s};
+ public static C.TextBlock Text(string s,double size=14,bool bold=false,string color="#F1F6FF")=>new(){Text=s,FontSize=Math.Max(14,size),FontWeight=bold?W.FontWeights.Bold:W.FontWeights.Normal,Foreground=(M.Brush)new M.BrushConverter().ConvertFromString(color),VerticalAlignment=W.VerticalAlignment.Center,TextTrimming=W.TextTrimming.CharacterEllipsis,ToolTip=s};
  public static C.Button Button(string s,Action action){
   var b=new C.Button{Content=s,Margin=new(0,0,7,0),VerticalAlignment=W.VerticalAlignment.Center};
   b.Click+=(_,_)=>{try{action();}catch(Exception e){W.MessageBox.Show(e.Message,"操作未完成");}};return b;
  }
  public static C.StackPanel Row()=>new(){Orientation=C.Orientation.Horizontal,VerticalAlignment=W.VerticalAlignment.Center};
- public static C.Border Card(W.UIElement body)=>new(){Background=M.Brushes.Transparent,BorderBrush=SectorArt.Hairline(),BorderThickness=new(0,0,0,1),Padding=new(13,9,8,9),Child=body,Margin=new(0,0,6,7)};
+ public static C.Border Card(W.UIElement body)=>new(){Background=SectorArt.Ink("#28072035"),CornerRadius=new(8),BorderBrush=SectorArt.Hairline(),BorderThickness=new(0,0,0,1),Padding=new(13,9,8,9),Child=body,Margin=new(0,0,6,7)};
  public static C.StackPanel Pair(string name,string detail,double width){
   var p=new C.StackPanel{Width=width,VerticalAlignment=W.VerticalAlignment.Center};
-  p.Children.Add(Text(name,15,true));var desc=Text(detail,12,false,"#BCCDE6");desc.Margin=new(0,3,0,0);p.Children.Add(desc);return p;
+  p.Children.Add(Text(name,16,true));var desc=Text(detail,12,false,"#D6E8F8");desc.Margin=new(0,3,0,0);p.Children.Add(desc);return p;
  }
 }
 sealed partial class Market:C.StackPanel{
@@ -42,9 +42,9 @@ sealed partial class Market:C.StackPanel{
   using var f=typeof(Market).Assembly.GetManifestResourceStream("Lumi.catalog.json");
   return System.Text.Json.JsonSerializer.Deserialize<App[]>(f);
  }
- readonly C.StackPanel list=new(),filters=Easy.Row();
- readonly C.ScrollViewer scroll=new(){Height=362,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto};
- readonly C.TextBox query=new(){Width=745,Padding=new(8,6,8,6),Margin=new(0,0,8,0)};
+ readonly C.StackPanel list=new();readonly C.WrapPanel filters=new();
+ readonly C.ScrollViewer scroll=new(){MaxHeight=362,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto};
+ readonly C.TextBox query=new(){Width=435,Padding=new(8,6,8,6),Margin=new(0,0,8,0)};
  readonly C.TextBlock status=Easy.Text("选择软件开始",13);
  readonly C.TextBlock count=Easy.Text("",13,true,"#A8D4FF");
  internal string CurrentRoute=>page switch{1=>"updates",2=>"uninstall",_=>"market"};
@@ -57,18 +57,19 @@ sealed partial class Market:C.StackPanel{
  static bool Match(string name,App a)=>a!=null&&(a.Name+"|"+a.Match.Replace(',','|')).Split('|',StringSplitOptions.RemoveEmptyEntries).Any(m=>name.Equals(m,StringComparison.OrdinalIgnoreCase)||name.StartsWith(m+" ",StringComparison.OrdinalIgnoreCase));
  static App Known(string name)=>catalog.OrderByDescending(a=>a.Name.Length).FirstOrDefault(a=>Match(name,a));
  static M.Brush Paint(string color)=>(M.Brush)new M.BrushConverter().ConvertFromString(color);
- static void Active(C.Button b,bool on){b.Background=on?Paint("#268ECBFF"):SectorArt.Ink("#18DDEBFF");b.Foreground=on?M.Brushes.White:Paint("#BCCDE6");}
+ static void Active(C.Button b,bool on){b.Background=on?Paint("#268ECBFF"):SectorArt.Ink("#18DDEBFF");b.Foreground=on?M.Brushes.White:Paint("#D6E8F8");}
  public Action OpenManagement;
  readonly C.TextBlock heading=Easy.Text("找软件",24,true);
  public bool OpenPage(int index){
   if(busy)return page==index;
   Refresh();Switch(index);return true;
  }
+ internal void ArrangeList(double room){scroll.MaxHeight=Math.Max(180,room-204);}
  public Market(){
   VerticalAlignment=W.VerticalAlignment.Center;
-  var title=Easy.Row();title.Background=SectorArt.Header();title.Height=68;heading.Margin=new(20,0,0,0);heading.Foreground=count.Foreground=M.Brushes.White;title.Children.Add(heading);count.Margin=new(18,5,0,0);title.Children.Add(count);Children.Add(title);
+  var title=Easy.Row();title.Background=SectorArt.Header();title.Height=52;heading.Margin=new(20,0,0,0);heading.Foreground=count.Foreground=M.Brushes.White;title.Children.Add(heading);count.Margin=new(18,5,0,0);title.Children.Add(count);Children.Add(title);
   var row=Easy.Row();row.Margin=new(0,13,0,10);
-  var box=new C.Grid();box.Children.Add(query);var placeholder=Easy.Text("  输入软件名，如微信",13,false,"#BCCDE6");placeholder.IsHitTestVisible=false;box.Children.Add(placeholder);row.Children.Add(box);
+  var box=new C.Grid();box.Children.Add(query);var placeholder=Easy.Text("  输入软件名，如微信",13,false,"#D6E8F8");placeholder.IsHitTestVisible=false;box.Children.Add(placeholder);row.Children.Add(box);
   query.MaxLength=80;query.ToolTip="输入软件名自动查询 WinGet，按回车立即查找";
   query.TextChanged+=(_,_)=>{placeholder.Visibility=query.Text==""?W.Visibility.Visible:W.Visibility.Hidden;FindOnline();Draw();};
   query.KeyDown+=(_,e)=>{if(e.Key==W.Input.Key.Enter&&page==0){e.Handled=true;FindOnline(true);}};
@@ -77,7 +78,7 @@ sealed partial class Market:C.StackPanel{
   Loaded+=(_,_)=>{if(page==0&&query.Text.Trim()!="")FindOnline(true);};
   row.Children.Add(Easy.Button("清空",()=>query.Clear()));
   row.Children.Add(Easy.Button("刷新",()=>{if(page==1)Check();else Refresh();}));
-  Children.Add(row);filters.Height=42;Children.Add(filters);
+  Children.Add(row);filters.MinHeight=42;Children.Add(filters);
   scroll.Content=list;Children.Add(scroll);status.Margin=new(0,6,0,0);Children.Add(status);
  }
  void Note(string text){status.Text=text;status.ToolTip=text;}
@@ -124,7 +125,7 @@ sealed partial class Market:C.StackPanel{
   else filters.Children.Add(Easy.Text(page==1?"按需更新，先保存正在编辑的文件。版本信息来自 WinGet。":"点击卸载后仍需确认。成功移除后，龙龙会自动检查可能的残留。",13));
   bool Has(string s)=>s.Contains(term,StringComparison.OrdinalIgnoreCase);
   void Line(App a,Installed item,Offer offer,string name,string detail,string meta,string sub){
-   var row=Easy.Row();row.Children.Add(Badge(a,item,name));row.Children.Add(Easy.Pair(name,detail,492));row.Children.Add(Easy.Pair(meta,sub,300));
+   var row=Easy.Row();row.Children.Add(Badge(a,item,name));row.Children.Add(Easy.Pair(name,detail,265));row.Children.Add(Easy.Pair(meta,sub,181));
    if(page==0&&a.Site!="")row.Children.Add(Easy.Button("官网",()=>Process.Start(new ProcessStartInfo("https://"+a.Site+"/"){UseShellExecute=true})));
    if(offer!=null&&page!=2)row.Children.Add(Easy.Button("更新",()=>Operate(null,offer,null)));
    if(item!=null){

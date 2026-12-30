@@ -22,9 +22,9 @@ sealed partial class Wall:C.StackPanel{
  public Wall(){
   VerticalAlignment=W.VerticalAlignment.Center;
   Children.Add(main);Children.Add(incoming);incoming.Visibility=W.Visibility.Collapsed;
-  var head=Easy.Row();var title=Easy.Text("网络权限",24,true);Easy.Banner(head,title);title.Width=810;head.Children.Add(title);head.Children.Add(Easy.Button("防火墙协作与入站提醒",()=>OpenIncoming?.Invoke()));main.Children.Add(head);
+  var head=Easy.Row();var title=Easy.Text("网络权限",24,true);Easy.Banner(head,title);title.Width=467;head.Children.Add(title);head.Children.Add(Easy.Button("防火墙协作与入站提醒",()=>OpenIncoming?.Invoke()));main.Children.Add(head);
   main.Children.Add(profiles);
-  main.Children.Add(new C.TextBlock{Text="Windows 防火墙   /   只管理程序联网。阻止出站会影响登录与更新，不能阻止本地读写或杀毒软件隔离。",FontSize=13,Margin=new(0,0,0,18)});
+  main.Children.Add(new C.TextBlock{Text="Windows 防火墙   /   只管理程序联网。阻止出站会影响登录与更新，不能阻止本地读写或杀毒软件隔离。",FontSize=14,TextWrapping=W.TextWrapping.Wrap,Margin=new(0,0,0,18)});
   bar.Children.Add(Easy.Text("搜索  "));bar.Children.Add(search);
   search.TextChanged+=(_,_)=>DrawApps();
   main.Children.Add(Easy.Card(bar));
@@ -56,8 +56,8 @@ var box=new C.Grid();box.Children.Add(rules);box.Children.Add(empty);main.Childr
    var rule=own[file].FirstOrDefault();var row=Easy.Row();
    var image=new C.Image{Width=26,Height=26,Margin=new(0,0,12,0)};
    try{using var icon=System.Drawing.Icon.ExtractAssociatedIcon(file);if(icon!=null)image.Source=System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(icon.Handle,W.Int32Rect.Empty,W.Media.Imaging.BitmapSizeOptions.FromWidthAndHeight(26,26));}catch{}
-   row.Children.Add(image);row.Children.Add(Easy.Pair(title,file,718));
-   var label=Easy.Text(rule!=null?"已有出站限制":pair.Value?"正在运行":"手动选择",13,true,rule!=null?"#FFACC0":"#A8D4FF");label.Width=124;row.Children.Add(label);
+   row.Children.Add(image);row.Children.Add(Easy.Pair(title,file,402));
+   var label=Easy.Text(rule!=null?"已有出站限制":pair.Value?"正在运行":"手动选择",13,true,rule!=null?"#FFACC0":"#A8D4FF");label.Width=112;row.Children.Add(label);
    row.Children.Add(Easy.Button(rule==null?"禁止联网":"恢复联网",()=>{app=file;rules.SelectedItem=rule;Change(rule!=null);}));
    apps.Children.Add(Easy.Card(row));
   }

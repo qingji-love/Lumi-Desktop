@@ -4,7 +4,7 @@ using M=System.Windows.Media;
 using System.Diagnostics;
 sealed partial class Sweep:C.UserControl{
  const string Ui="""
- <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Height="620" TextElement.Foreground="#F1F6FF">
+ <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"  TextElement.Foreground="#F1F6FF">
   <StackPanel.Resources>
    <Style x:Key="quiet" TargetType="TextBlock"><Setter Property="Foreground" Value="#BCCDE6"/><Setter Property="FontSize" Value="13"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="TextTrimming" Value="CharacterEllipsis"/></Style>
   </StackPanel.Resources>
@@ -60,7 +60,7 @@ sealed partial class Sweep:C.UserControl{
     <TextBlock x:Name="section" FontSize="16" FontWeight="Bold" Margin="10,0" VerticalAlignment="Center"/>
    </DockPanel>
    <TextBlock x:Name="reason" Style="{StaticResource quiet}" Margin="0,9,0,9"/>
-   <DataGrid RowBackground="Transparent" Foreground="#F1F6FF" x:Name="files" Height="194" HeadersVisibility="Column" IsReadOnly="True" SelectionMode="Single" AutoGenerateColumns="False" CanUserAddRows="False" CanUserReorderColumns="False" EnableRowVirtualization="True" Background="#08DEEDFF" BorderThickness="0" ColumnHeaderHeight="32" RowHeight="49" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#26C6DFFF" FontSize="13">
+   <DataGrid RowBackground="Transparent" Foreground="#F1F6FF" x:Name="files" Height="194" HeadersVisibility="Column" IsReadOnly="True" SelectionMode="Single" AutoGenerateColumns="False" CanUserAddRows="False" CanUserReorderColumns="False" EnableRowVirtualization="True" Background="#08DEEDFF" BorderThickness="0" ColumnHeaderHeight="32" RowHeight="49" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#26C6DFFF" FontSize="14">
     <DataGrid.Resources>
      <Style TargetType="DataGridColumnHeader"><Setter Property="Foreground" Value="#BCCDE6"/><Setter Property="Background" Value="#1E8ECBFF"/><Setter Property="Padding" Value="6,0"/></Style>
      <Style TargetType="CheckBox"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="HorizontalAlignment" Value="Center"/></Style>
@@ -82,8 +82,8 @@ sealed partial class Sweep:C.UserControl{
      <Button x:Name="open" DockPanel.Dock="Right" Content="打开位置" Padding="9,4" VerticalAlignment="Center"/>
      <StackPanel>
       <TextBlock x:Name="purpose" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-      <TextBlock x:Name="effect" FontSize="13" Foreground="#FFDAA8" Margin="0,3" TextTrimming="CharacterEllipsis"/>
-      <TextBox x:Name="where" Height="35" Padding="0" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="13"/>
+      <TextBlock x:Name="effect" FontSize="14" Foreground="#FFDAA8" Margin="0,3" TextTrimming="CharacterEllipsis"/>
+      <TextBox x:Name="where" Height="35" Padding="0" IsReadOnly="True" Background="Transparent" BorderThickness="0" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="14"/>
       <TextBlock x:Name="times" Style="{StaticResource quiet}" Margin="0,2,0,0"/>
      </StackPanel>
     </DockPanel>
@@ -170,7 +170,8 @@ sealed partial class Sweep:C.UserControl{
   if(!busy&&tab==0){Page("intro");Say("hint","按路径、文件类型和系统时间在本机判断，不上传文件内容。");}
  }
  public void Cancel()=>token?.Cancel();
- void Busy(bool value,bool scan=false){
+ internal bool SeaScanning{get;private set;}
+ void Busy(bool value,bool scan=false){ SeaScanning=value&&scan;
   busy=value;At<C.StackPanel>("tabs").IsEnabled=Btn("pick").IsEnabled=Btn("multi").IsEnabled=At<C.StackPanel>("security").IsEnabled=!value;drives.IsEnabled=Btn("vault").IsEnabled=Btn("browse").IsEnabled=At<C.StackPanel>("detail").IsEnabled=At<C.StackPanel>("overview").IsEnabled=!value;
   Btn("scan").IsEnabled=!value||scan;
   Btn("scan").Content=value&&scan?"取消扫描":"开始扫描";
@@ -193,7 +194,7 @@ sealed partial class Sweep:C.UserControl{
   var bg=new[]{"#258ECBFF","#26FFD4A0","#12AACFFF","#12AACFFF"};
   foreach(var g in groups){
    var rule=g.rule;int risk=rule.Risk;
-   var row=new C.StackPanel{Orientation=C.Orientation.Horizontal,Width=1030,Height=88};
+   var row=new C.StackPanel{Orientation=C.Orientation.Horizontal,Width=685,Height=88};
    var left=new C.StackPanel{Width=197,VerticalAlignment=W.VerticalAlignment.Center};
    left.Children.Add(Label(rule.Name,15,"#F1F6FF",true));
    var stats=Label($"{Size(g.size)}   ·   {g.items.Count:N0} 项",13,"#BCCDE6");stats.Margin=new W.Thickness(0,6,0,0);left.Children.Add(stats);
@@ -201,7 +202,7 @@ sealed partial class Sweep:C.UserControl{
    var example=g.items.MaxBy(x=>x.Bytes);
    mid.Children.Add(Label(rule.Purpose,13,"#F1F6FF"));
    var spot=Label("最大文件  "+example.Name+"  ·  "+example.Size,12,"#C6B8FF",true);spot.Margin=new(0,4,0,0);spot.ToolTip=example.File;mid.Children.Add(spot);
-   var advice=Label("位置  "+Path.GetDirectoryName(example.File),12,"#BCCDE6");advice.Margin=new W.Thickness(0,6,0,0);mid.Children.Add(advice);mid.Width=660;advice.Width=646;spot.Width=646;
+   var advice=Label("位置  "+Path.GetDirectoryName(example.File),12,"#BCCDE6");advice.Margin=new W.Thickness(0,6,0,0);mid.Children.Add(advice);mid.Width=383;advice.Width=368;spot.Width=368;
    row.Children.Add(left);row.Children.Add(mid);
    var tag=Label(rule.Badge,12,colors[risk],true);tag.HorizontalAlignment=W.HorizontalAlignment.Center;
    row.Children.Add(new C.Border{Child=tag,Width=90,Padding=new W.Thickness(2,5,2,5),Background=B(bg[risk]),CornerRadius=new W.CornerRadius(10),VerticalAlignment=W.VerticalAlignment.Center});

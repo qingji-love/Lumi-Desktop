@@ -5,7 +5,7 @@ using System.Windows.Input;
 
 sealed partial class Nest {
     U.Grid detailLayer;
-    U.Viewbox detailFit;
+    U.ScrollViewer detailFit;
     W.IInputElement detailReturn;
     string originalCrumb;
     void ShowDetail(string id){
@@ -16,15 +16,15 @@ sealed partial class Nest {
         if(id=="journal")journal.Show(wellness.Snapshot);
         var veil=detailLayer=new U.Grid{Background=Brush("#87030B19")};
         if(appearance.Theme is {} t)veil.Children.Add(new U.Border{Background=ThemeImage(t.Detail),Opacity=.5,IsHitTestVisible=false});
-        veil.Resources=((U.Grid)workspace.Children[0]).Resources;
+        veil.Resources=root.Resources;
         KeyboardNavigation.SetTabNavigation(veil,KeyboardNavigationMode.Cycle);
         KeyboardNavigation.SetControlTabNavigation(veil,KeyboardNavigationMode.Cycle);
-        var fit=detailFit=Put(veil,new U.Viewbox{StretchDirection=U.StretchDirection.DownOnly},34,52,34,32);
+        var fit=detailFit=Put(veil,new U.ScrollViewer{VerticalScrollBarVisibility=U.ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=U.ScrollBarVisibility.Auto,HorizontalContentAlignment=W.HorizontalAlignment.Center,VerticalContentAlignment=W.VerticalAlignment.Center,FontSize=15},34,52,34,32);
         var glass=new U.Border{
             Background=Gradient("#F1213850","#F50C1729",true),CornerRadius=new(21),
             BorderBrush=Gradient(appearance.Theme?.Accent??"#ACD5F4FF","#33628FBD",true),BorderThickness=new(1),
             Padding=new(30,12,30,24)};
-        fit.Child=glass;
+        fit.Content=glass;
         var stack=new U.StackPanel();glass.Child=stack;
         var bar=Put(stack,new U.Grid(),0,0,0,14);
         var title=Put(bar,Line());
@@ -42,7 +42,7 @@ sealed partial class Nest {
     }
     void HideDetail(){
         current=ParentPage(current);crumb.Text=originalCrumb;
-        var stack=(U.StackPanel)((U.Border)detailFit.Child).Child;
+        var stack=(U.StackPanel)((U.Border)detailFit.Content).Child;
         stack.Children.RemoveAt(stack.Children.Count-1);
         frame.Children.Remove(detailLayer);detailLayer=null;detailFit=null;
         if(IsActive&&detailReturn is W.UIElement item&&item.IsVisible)item.Focus();

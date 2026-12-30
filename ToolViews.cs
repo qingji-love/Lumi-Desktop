@@ -5,7 +5,7 @@ using static ToolVisuals;
 
 static class ToolVisuals{
  internal static M.SolidColorBrush B(string s)=>(M.SolidColorBrush)new M.BrushConverter().ConvertFromString(s);
- internal static C.TextBlock Text(string s,int size=14,bool bold=false,string color="#F1F6FF")=>new(){Text=s,FontSize=size,FontWeight=bold?W.FontWeights.SemiBold:W.FontWeights.Normal,Foreground=B(color),TextTrimming=W.TextTrimming.CharacterEllipsis,VerticalAlignment=W.VerticalAlignment.Center};
+ internal static C.TextBlock Text(string s,int size=14,bool bold=false,string color="#F1F6FF")=>new(){Text=s,FontSize=Math.Max(size,14),FontWeight=bold?W.FontWeights.SemiBold:W.FontWeights.Normal,Foreground=B(color),TextTrimming=W.TextTrimming.CharacterEllipsis,VerticalAlignment=W.VerticalAlignment.Center};
  internal static C.Border Plate(W.UIElement child,string color="#19DEEDFF",int corner=14)=>new(){Child=child,Background=B(color),CornerRadius=new W.CornerRadius(corner)};
  internal static C.StackPanel Row()=>new(){Orientation=C.Orientation.Horizontal};
  internal static C.Border Symbol(string code,string bg="#12AACFFF",string fg="#A8D4FF",int size=38){
@@ -16,21 +16,22 @@ static class ToolVisuals{
 
 sealed partial class ToolsPage{
  readonly C.StackPanel body=new(),bar=new(){Orientation=C.Orientation.Horizontal};
- readonly C.ScrollViewer view=new(){Height=394,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=C.ScrollBarVisibility.Disabled};
+ internal void ArrangeList(double room){view.MaxHeight=Math.Max(186,room-148);}
+ readonly C.ScrollViewer view=new(){MaxHeight=394,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=C.ScrollBarVisibility.Disabled};
  readonly C.TextBox search=new(){Width=152,Padding=new W.Thickness(8,6,8,6),BorderThickness=new W.Thickness(0),Background=M.Brushes.Transparent,FontSize=14};
  readonly C.TextBlock title=Text("",22,true),subtitle=Text("",13,false,"#BCCDE6");
  bool resetting;
 
  internal bool ShowingFiles=>page==2;
  void Setup(){
-  Content=root;Height=568;
+  Content=root;
   var head=Row();head.Height=74;head.Margin=new(0,0,0,12);head.Background=SectorArt.Header();title.Foreground=subtitle.Foreground=M.Brushes.White;
-  var copy=new C.StackPanel{Width=410,Margin=new(19,0,0,0),VerticalAlignment=W.VerticalAlignment.Center};
+  var copy=new C.StackPanel{Width=282,Margin=new(19,0,0,0),VerticalAlignment=W.VerticalAlignment.Center};
   copy.Children.Add(title);subtitle.Margin=new W.Thickness(0,5,0,0);copy.Children.Add(subtitle);
   head.Children.Add(copy);head.Children.Add(bar);root.Children.Add(head);
   view.Content=body;
   var panel=Plate(view);panel.Padding=new W.Thickness(12,6,7,6);root.Children.Add(panel);
-  status.FontSize=13;status.Foreground=B("#C6B8FF");status.Height=42;root.Children.Add(status);
+  status.FontSize=14;status.Foreground=B("#C6B8FF");status.Height=42;root.Children.Add(status);
   search.TextChanged+=(_,_)=>{if(!resetting){view.ScrollToTop();DrawItems();}};
   panel.AllowDrop=true;
   panel.DragOver+=(_,e)=>{e.Effects=page==2&&buttons.IsEnabled&&e.Data.GetDataPresent(W.DataFormats.FileDrop)?W.DragDropEffects.Copy:W.DragDropEffects.None;e.Handled=true;};
@@ -51,7 +52,7 @@ sealed partial class ToolsPage{
   ((C.Button)buttons.Children[index]).RaiseEvent(new W.RoutedEventArgs(C.Button.ClickEvent));
  }
  C.Button Cmd(C.StackPanel line,string label,Action run,bool red=false){
-  var b=Button(line,label,run);b.Margin=new W.Thickness(8,0,0,0);b.Padding=new W.Thickness(11,6,11,6);b.FontSize=13;b.VerticalAlignment=W.VerticalAlignment.Center;
+  var b=Button(line,label,run);b.Margin=new W.Thickness(8,0,0,0);b.Padding=new W.Thickness(11,6,11,6);b.FontSize=14;b.VerticalAlignment=W.VerticalAlignment.Center;
   if(red){b.Foreground=B("#FFADC4");b.Background=B("#29FFB3BD");b.BorderBrush=B("#F6CFD6");}return b;
  }
  void PaintView(){
@@ -93,7 +94,7 @@ sealed partial class ToolsPage{
    var image=end>0&&end<255&&exe.Length>2&&exe[1]==':'?SafeTask.FromPath(exe[..(end+4)]):null;
    if(image!=null)row.Children.Add(new C.Image{Source=image,Width=24,Height=24,Margin=new W.Thickness(7,0,7,0)});
    else row.Children.Add(Symbol(page==0?"\uE8FC":active?"\uE72E":"\uE8A7",active?"#258ECBFF":"#12AACFFF",active?"#8EF0D0":"#A8D4FF"));
-   var copy=new C.StackPanel{Width=page==0?634:810,Margin=new W.Thickness(13,0,0,0),VerticalAlignment=W.VerticalAlignment.Center};
+   var copy=new C.StackPanel{Width=page==0?335:498,Margin=new W.Thickness(13,0,0,0),VerticalAlignment=W.VerticalAlignment.Center};
    var primary=Text(System.Text.RegularExpressions.Regex.Replace(name,@"_[A-Fa-f0-9]{24,}$",""),14,true);primary.ToolTip=name;copy.Children.Add(primary);
    var desc=Text(path,12,false,"#BCCDE6");desc.Margin=new W.Thickness(0,4,0,0);desc.ToolTip=path;copy.Children.Add(desc);row.Children.Add(copy);
    if(page==0){
@@ -106,7 +107,7 @@ sealed partial class ToolsPage{
      "onedrive.exe" or "dropbox.exe" or "googledrivefs.exe"=>("建议开启","如需自动同步，请保持开启。"),
      _=>("按需开启","用途尚不明确，先核实来源。驱动、安全和备份程序请谨慎关闭。")};
     var hint=Text(advice.Item1,13,true,advice.Item1=="建议关闭"?"#FFDAA8":"#A8D4FF");
-    hint.Width=166;hint.ToolTip=advice.Item2+" 仅按程序名建议，未验证发布者。";row.Children.Add(hint);
+    hint.Width=134;hint.ToolTip=advice.Item2+" 仅按程序名建议，未验证发布者。";row.Children.Add(hint);
    }
    if(item.Data==null){var tag=Text("系统管理",13,false,"#BCCDE6");tag.Margin=new W.Thickness(24,0,0,0);row.Children.Add(tag);}
    else Cmd(row,page==0?item.Data is StartupItem{Saved:true}?"恢复启动":"暂停启动":active?"取消拦截":"添加拦截",()=>Fire(1,item));
@@ -116,8 +117,8 @@ sealed partial class ToolsPage{
   if(entries.Count==0)Empty(search.Text.Length>0?"没有匹配项":"暂无可管理的项目","可以稍后刷新列表。");
  }
  void Empty(string heading,string info){
-  var t=Text(heading,18,true);t.Margin=new W.Thickness(24,48,0,10);body.Children.Add(t);
-  var desc=Text(info,14,false,"#BCCDE6");desc.Margin=new W.Thickness(24,0,0,0);body.Children.Add(desc);
+  var group=new C.StackPanel();var t=Text(heading,21,true,"#FFE0A2");t.Margin=new W.Thickness(0,0,0,10);group.Children.Add(t);
+  var desc=Text(info,16,false,"#DEEEFF");desc.TextWrapping=W.TextWrapping.Wrap;desc.LineHeight=26;group.Children.Add(desc);var tile=Easy.Card(group);tile.Padding=new(26,30,26,30);body.Children.Add(tile);
  }
  void FileView(){
   if(file==null){
@@ -128,16 +129,16 @@ sealed partial class ToolsPage{
    var choices=Row();choices.HorizontalAlignment=W.HorizontalAlignment.Center;box.Children.Add(choices);
    var f=Button(choices,"选择文件夹",()=>Fire(5));f.Margin=new W.Thickness(0,22,10,0);
    var b=Button(choices,"选择文件",()=>Fire(1));b.HorizontalAlignment=W.HorizontalAlignment.Center;b.Margin=new W.Thickness(0,22,0,0);b.Background=B("#268ECBFF");b.Foreground=M.Brushes.White;b.Padding=new W.Thickness(29,10,29,10);
-   var panel=Plate(box,"#12AACFFF");panel.Height=354;panel.Margin=new W.Thickness(8,10,12,0);panel.BorderBrush=B("#258ECBFF");panel.BorderThickness=new W.Thickness(1);body.Children.Add(panel);return;
+   var panel=Plate(box,"#12AACFFF");panel.Height=228;panel.Margin=new W.Thickness(8,10,12,0);panel.BorderBrush=B("#258ECBFF");panel.BorderThickness=new W.Thickness(1);body.Children.Add(panel);return;
   }
   var head=Row();head.Height=82;head.Children.Add(Symbol("\uE8A5"));
-  var copy=new C.StackPanel{Width=523,Margin=new W.Thickness(12,0,0,0),VerticalAlignment=W.VerticalAlignment.Center};
+  var copy=new C.StackPanel{Width=355,Margin=new W.Thickness(12,0,0,0),VerticalAlignment=W.VerticalAlignment.Center};
   copy.Children.Add(Text(Path.GetFileName(file),15,true));var path=Text(file,12,false,"#BCCDE6");path.ToolTip=file;copy.Children.Add(path);head.Children.Add(copy);
   if(selection!=null)Cmd(head,selection.Folder?"粉碎文件夹…":"永久粉碎…",()=>Fire(4),true);body.Children.Add(head);
   if(selection==null){Empty(scanning?"正在检查占用…":"未完成检查",scanning?"包括文件夹内的子文件。":"请查看下方提示或重新选择。");return;}
   if(list.Items.Count==0){Empty("未列出占用程序","部分系统或受保护的占用者可能无法识别。");return;}
   foreach(Item item in list.Items){
-   var row=Row();row.Height=57;var text=Text(item.Text);text.Width=464;row.Children.Add(text);Cmd(row,"解除占用",()=>Fire(2,item));Cmd(row,"结束进程…",()=>Fire(3,item),true);body.Children.Add(row);
+   var row=Row();row.Height=57;var text=Text(item.Text);text.Width=400;row.Children.Add(text);Cmd(row,"解除占用",()=>Fire(2,item));Cmd(row,"结束进程…",()=>Fire(3,item),true);body.Children.Add(row);
   }
  }
 }

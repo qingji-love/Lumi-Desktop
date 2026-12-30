@@ -60,13 +60,14 @@ static class ProtectionInbox{
   }catch{rows.Add((DateTime.Now,"部分日志无法读取，请在 Windows 安全中心核对。"));}
   return rows.OrderByDescending(x=>x.when).Select(x=>x.message).Take(40).ToList();
  }
- public static void Show(){
+ public static void Show()=>RecordsWindow().ShowDialog();
+ internal static W.Window RecordsWindow(){
   var stack=new C.StackPanel{Margin=new(18)};stack.Children.Add(Easy.Text(State(),14,true));
   var line=Easy.Row();line.Margin=new(0,12,0,12);
   line.Children.Add(Easy.Button("Windows 安全中心",()=>Process.Start(new ProcessStartInfo("windowsdefender:"){UseShellExecute=true})));
-  var list=new C.ListBox{Height=342,FontSize=14};line.Children.Add(Easy.Button("刷新记录",()=>list.ItemsSource=Recent()));
+  var list=new C.ListBox{Height=342,FontSize=15,Margin=new(0,9,0,0),Background=SectorArt.Ink("#1A3B56"),Foreground=System.Windows.Media.Brushes.White,BorderThickness=new(0)};line.Children.Add(Easy.Button("刷新记录",()=>list.ItemsSource=Recent()));
   stack.Children.Add(line);stack.Children.Add(Easy.Text("最近 40 条记录，历史事件不代表当前状态。",13));stack.Children.Add(list);list.ItemsSource=Recent();
-  new W.Window{Title="龙龙 · 系统安全提醒",Content=stack,Width=635,Height=520,WindowStartupLocation=W.WindowStartupLocation.CenterScreen}.ShowDialog();
+  return new W.Window{Title="系统安全提醒",Content=stack,Width=710,Height=534,Background=SectorArt.Ink("#102E46"),FontSize=15,WindowStartupLocation=W.WindowStartupLocation.CenterScreen};
  }
  public static string Report(){
   string av="未读到",fw="未读到",age="未读到",rt="未读到";

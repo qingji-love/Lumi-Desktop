@@ -12,7 +12,7 @@ sealed partial class Health:C.UserControl{
   child.Margin=new W.Thickness(left,top,0,0);panel.Children.Add(child);return child;
  }
  static C.TextBlock Label(C.Panel p,string text,double size=14,string color=Ink,double top=0,bool bold=false,double width=double.NaN,double left=0)=>
-  Add(p,new C.TextBlock{Text=text,FontSize=size,Width=width,Foreground=B(color),FontWeight=bold?W.FontWeights.Bold:W.FontWeights.Normal,TextTrimming=W.TextTrimming.CharacterEllipsis},top,left);
+  Add(p,new C.TextBlock{Text=text,FontSize=Math.Max(14,size),Width=width,Foreground=B(color),FontWeight=bold?W.FontWeights.Bold:W.FontWeights.Normal,TextTrimming=W.TextTrimming.CharacterEllipsis},top,left);
  static C.StackPanel Card(C.Panel p,double w,double h,double left=0){
   var s=Stack();Add(p,new C.Border{Width=w,Height=h,Padding=new W.Thickness(17,13,17,11),
    BorderBrush=SectorArt.Hairline(),BorderThickness=new W.Thickness(0,1,0,0),Background=M.Brushes.Transparent,Child=s},0,left);return s;
@@ -46,11 +46,11 @@ sealed partial class Health:C.UserControl{
   FontFamily=new M.FontFamily("Microsoft YaHei UI");
 
   Background=B(Pale);UseLayoutRounding=true;
-  root.Width=824;Content=new C.Border{Background=B(Pale),Child=root,Padding=new W.Thickness(22,10,22,16)};
+  root.MaxWidth=824;Content=new C.Border{Background=B(Pale),Child=root,Padding=new W.Thickness(0,4,0,8)};
 
   var head=Add(root,Stack(true));
   head.Height=82;head.Background=SectorArt.Header();
-  var title=Add(head,Stack(),12,20);title.Width=368;
+  var title=Add(head,Stack(),12,20);title.Width=262;
   Label(title,"性能监控",24,"#FFFFFF",0,true);
   advice=Label(title,"正在读取这台电脑的状态…",13,"#CBDBFA",5);
   var badge=Add(head,Stack(),20);badge.Width=171;
@@ -60,9 +60,9 @@ sealed partial class Health:C.UserControl{
   var well=Button(head,"健康体检  ›",()=>Well?.Invoke(),10);
   well.Background=well.BorderBrush=B("#268ECBFF");well.Foreground=M.Brushes.White;
   foreach(var b in new[]{hardware,well}){b.VerticalAlignment=W.VerticalAlignment.Center;b.Width=112;b.Height=35;}
-  var cards=Add(root,Stack(true),14);
+  var cards=Add(root,new C.Primitives.UniformGrid{Columns=3},10);
   for(int i=0;i<3;i++){
-   var box=Card(cards,266,156,i==0?0:13);
+   var box=Card(cards,double.NaN,163,i==0?0:13);
    Heading(box,new[]{"Cpu","MemoryStick","Globe"}[i],new[]{"处理器   CPU","物理内存","网络速率"}[i],colors[i],14);
    values[i]=Label(box,"—",27,Ink,3,true);
    values[i].FontFamily=new M.FontFamily("Segoe UI");
@@ -70,7 +70,7 @@ sealed partial class Health:C.UserControl{
    graphs[i]=Add(box,new C.Canvas{Width=228,Height=43,ClipToBounds=true,Background=M.Brushes.Transparent},8);
    graphs[i].ToolTip=i==2?"最近 30 次采样的接收速率，按峰值缩放。包含虚拟网卡，可能重复统计。":"最近 30 次采样，纵轴范围 0 至 100%";
   }
-  var bottom=Add(root,Stack(true),14);
+  var bottom=Add(root,new C.WrapPanel(),12);
   var drives=Card(bottom,324,316);
   Heading(drives,"LayoutGrid","本地分区").Height=30;
   var capacity=Add(drives,Stack(true),9);
@@ -78,7 +78,7 @@ sealed partial class Health:C.UserControl{
   Label(capacity,"可用空间 / 总容量",12,Soft,0,false,175);
   Label(capacity,"已用",12,Soft,0,false,44).TextAlignment=W.TextAlignment.Right;
   Add(drives,new C.ScrollViewer{Content=disks,Height=222,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto},5);
-  var driveCard=Card(bottom,486,316,14);var bar=Add(driveCard,Stack(true));
+  var driveCard=Card(bottom,486,316,8);var bar=Add(driveCard,Stack(true));
   Heading(bar,"HardDrive","物理磁盘").Width=112;
   updated=Label(bar,"正在读取设备信息…",12,Soft,6,false,249);
   refresh=Button(bar,"刷新硬盘",RefreshHardware);refresh.Width=89;refresh.Height=30;
@@ -97,7 +97,7 @@ sealed partial class Health:C.UserControl{
    logging=!logging;log.Content=LogText();status.Text=logging?"等待记录":"已停止新增记录";
   });log.Width=148;
   log.ToolTip="仅记录时间、CPU、物理内存及收发速率。点击开关，不上传。";
-  status=Label(foot,"",12,Soft,6,false,244,12);
+  status=Label(foot,"",12,Soft,6,false,151,12);
   Label(foot,"每 5 分钟一条   ·   保留 7 天   ·   不含进程名",12,Soft,6,false,300);
   var open=Button(foot,"打开日志目录",()=>{
    try{Directory.CreateDirectory(Journal.Folder);Process.Start(new ProcessStartInfo(Journal.Folder){UseShellExecute=true});}

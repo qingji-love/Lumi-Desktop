@@ -3,11 +3,11 @@ using W=System.Windows;
 sealed class GuardPage:C.StackPanel{
  readonly Guardian live;
  readonly C.StackPanel paths=new();
- readonly C.TextBlock state=new(){FontSize=13};
+ readonly C.TextBlock state=new(){FontSize=14};
  readonly C.TextBox url=new();
  readonly C.ComboBox model=new(){IsEditable=true};
  readonly C.PasswordBox password=new();
- readonly C.TextBlock result=new(){FontSize=13,TextWrapping=W.TextWrapping.Wrap,MaxHeight=42};
+ readonly C.TextBlock result=new(){FontSize=14,TextWrapping=W.TextWrapping.Wrap,MaxHeight=42};
  public static Action Chat,Demo;
  static C.StackPanel Bar(C.StackPanel box){var row=new C.StackPanel{Orientation=C.Orientation.Horizontal,Margin=new(0,8,0,8)};box.Children.Add(row);return row;}
  static C.Button Add(C.StackPanel row,string title,Action click){
@@ -18,7 +18,7 @@ sealed class GuardPage:C.StackPanel{
   var p=new C.StackPanel();
   Children.Add(new C.Border{Background=SectorArt.Ink("#08DEEDFF"),Padding=new(18,14,18,12),CornerRadius=new(16),Child=p,Margin=new(0,0,0,12)});
   p.Children.Add(new C.TextBlock{Text=title,FontSize=19,FontWeight=W.FontWeights.Bold});
-  p.Children.Add(new C.TextBlock{Text=caption,FontSize=13,Margin=new(0,5,0,6)});
+  p.Children.Add(new C.TextBlock{Text=caption,FontSize=14,Margin=new(0,5,0,6)});
   return p;
  }
  public void Display(bool modelOnly){
@@ -26,7 +26,7 @@ sealed class GuardPage:C.StackPanel{
   Children[1].Visibility=modelOnly?W.Visibility.Visible:W.Visibility.Collapsed;
  }
  public GuardPage(){
-  Width=814;VerticalAlignment=W.VerticalAlignment.Center;live=Receive.Live??new Guardian();
+  MaxWidth=870;VerticalAlignment=W.VerticalAlignment.Center;live=Receive.Live??new Guardian();
   var p=Card("接收文件守护","本地查杀与接收守护共用扫描组件。开启后勾选下方目录，才会检查新收到的文件。");
   var kitPage=p;var components=Bar(p);
   C.Button toggle=null;
@@ -60,10 +60,10 @@ sealed class GuardPage:C.StackPanel{
   foreach(var dir in live.Paths)known.TryAdd(dir,"我的目录");
   var selected=new HashSet<string>(live.Paths,StringComparer.OrdinalIgnoreCase);
   p.Children.Add(new C.ScrollViewer{Content=paths,Height=182,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto});
-  var background=new C.CheckBox{Content="退出桌宠后继续守护   ·   可从盾牌托盘图标暂停，注销后停止",Width=492,Height=34,HorizontalAlignment=W.HorizontalAlignment.Left,IsChecked=live.Settings.Background};
+  var background=new C.CheckBox{Content="退出桌宠后继续守护   ·   可从盾牌托盘图标暂停，注销后停止",Width=447,Height=34,HorizontalAlignment=W.HorizontalAlignment.Left,IsChecked=live.Settings.Background};
   var options=Bar(p);options.Margin=new(0,4,0,0);
   options.Children.Add(background);
-  var status=new C.TextBlock{Text="检查引擎与后台",Width=147,TextAlignment=W.TextAlignment.Right,VerticalAlignment=W.VerticalAlignment.Center,Margin=new(0,0,10,0),FontSize=13};
+  var status=new C.TextBlock{Text="检查引擎与后台",Width=147,TextAlignment=W.TextAlignment.Right,VerticalAlignment=W.VerticalAlignment.Center,Margin=new(0,0,10,0),FontSize=14};
   options.Children.Add(status);
   Add(options,"守护自检",async()=>{
    if(!EngineKit.Ready){W.MessageBox.Show(EngineKit.Help);return;}
@@ -98,7 +98,7 @@ sealed class GuardPage:C.StackPanel{
     var badge=Easy.Text(count>0?"守护中":"未开启",12,true,count>0?"#8EF0D0":"#BCCDE6");
     badge.TextAlignment=W.TextAlignment.Center;
     row.Children.Add(new C.Border{Width=66,CornerRadius=new(12),Margin=new(0,0,14,0),Background=SectorArt.Ink(count>0?"#258ECBFF":"#12AACFFF"),Padding=new(0,5,0,5),Child=badge});
-    var pair=Easy.Pair(name,desc,530);((C.TextBlock)pair.Children[1]).ToolTip=dirs==null?desc:string.Join("\n",dirs);row.Children.Add(pair);
+    var pair=Easy.Pair(name,desc,447);((C.TextBlock)pair.Children[1]).ToolTip=dirs==null?desc:string.Join("\n",dirs);row.Children.Add(pair);
     var action=Easy.Button(dirs==null?"定位目录…":count>0?"关闭守护":"开启守护",()=>{if(dirs==null)Pick(name);else _=Apply(dirs);});
     if(count>0)action.Background=SectorArt.Ink("#258ECBFF");
     row.Children.Add(action);var item=new C.Border{Child=row,Padding=new(6,7,0,3),BorderThickness=new(0,0,0,1),BorderBrush=SectorArt.Ink("#12AACFFF")};
@@ -128,7 +128,7 @@ sealed class GuardPage:C.StackPanel{
   state.TextTrimming=W.TextTrimming.CharacterEllipsis;p.Children.Add(state);Refresh();
   p=Card("聊天与分析服务","选服务商，粘贴密钥，点自动配置。只向所选地址查询模型列表。测试和聊天可能计费。");
   void Input(string title,C.Control field){
-   var r=Bar(p);r.Margin=new(0,8,0,8);r.Children.Add(new C.TextBlock{Text=title,Width=108,VerticalAlignment=W.VerticalAlignment.Center});field.Width=650;field.Padding=new(9,8,9,8);r.Children.Add(field);
+   var r=Bar(p);r.Margin=new(0,8,0,8);r.Children.Add(new C.TextBlock{Text=title,Width=108,VerticalAlignment=W.VerticalAlignment.Center});field.Width=568;field.Padding=new(9,8,9,8);r.Children.Add(field);
   }
   var provider=new C.ComboBox{ItemsSource=SimpleSetup.Services,Width=158,Padding=new(6,5,6,5),Margin=new(0,0,8,0)};
   var row=Bar(p);row.Margin=new(0,3,0,3);row.Children.Add(provider);password.Padding=new(9,8,9,8);
@@ -164,7 +164,7 @@ sealed class GuardPage:C.StackPanel{
   row.Children.Insert(0,Easy.Text("服务商"));((C.TextBlock)row.Children[0]).Width=108;
   provider.Width=258;row.Children.Add(Easy.Text("切换服务商后需要重新输入密钥",13,false,"#BCCDE6"));
   keyRow.Children.Add(Easy.Text("API 密钥"));((C.TextBlock)keyRow.Children[0]).Width=108;
-  password.Width=524;password.Margin=new(0,0,9,0);keyRow.Children.Add(password);keyRow.Children.Add(auto);
+  password.Width=438;password.Margin=new(0,0,9,0);keyRow.Children.Add(password);keyRow.Children.Add(auto);
 
   Add(buttons,"测试连接",async()=>{
    result.Text="正在发送简短测试消息…";buttons.IsEnabled=false;

@@ -79,10 +79,14 @@ sealed partial class Sweep{
   lastReady=EngineKit.Ready;
   if(tab==1&&!lastReady){
    At<C.Border>("range").Visibility=W.Visibility.Collapsed;
-   panel.Children.Add(Label("本地扫描未开启",20,"#A8D4FF",true));
-   panel.Children.Add(new C.TextBlock{Text=EngineKit.Help+" 也可重新运行安装包，勾选离线扫描组件。",TextWrapping=W.TextWrapping.Wrap,Margin=new(0,16,0,22),Foreground=B("#D4EBFF")});
-   Link(panel,"管理本地扫描与接收守护",()=>ManageScan?.Invoke());
-   Link(panel,"打开 Windows 安全中心",()=>{try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("windowsdefender://threat"){UseShellExecute=true});}catch{Say("message","请在开始菜单中打开 Windows 安全中心。");}});
+   panel.Height=double.NaN;
+   var note=new C.StackPanel();
+   panel.Children.Add(new C.Border{Child=note,Padding=new(26,26,26,26),Margin=new(0,22,0,12),Background=B("#65052340"),CornerRadius=new(12)});
+   note.Children.Add(Label("本地扫描未开启",22,"#FFE0A2",true));
+   note.Children.Add(new C.TextBlock{FontSize=16,LineHeight=27,Text=EngineKit.Help+" 也可重新运行安装包，勾选离线扫描组件。",TextWrapping=W.TextWrapping.Wrap,Margin=new(0,16,0,22),Foreground=B("#D4EBFF")});
+   var options=new C.StackPanel{Orientation=C.Orientation.Horizontal};note.Children.Add(options);
+   var setup=Link(options,"管理本地扫描与接收守护",()=>ManageScan?.Invoke());setup.Background=B("#FFDE9E");setup.Foreground=B("#122E43");
+   Link(options,"打开 Windows 安全中心",()=>{try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("windowsdefender://threat"){UseShellExecute=true});}catch{Say("message","请在开始菜单中打开 Windows 安全中心。");}});
    return;
   }
 

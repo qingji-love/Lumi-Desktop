@@ -28,6 +28,12 @@ internal sealed class NocturneBackdrop : U.Grid
     Track film,music;
     string backgroundPath,musicPath,backgroundError="",musicError="";
     bool foreground;
+    readonly W.Threading.DispatcherTimer focusCheck=new(){Interval=TimeSpan.FromMilliseconds(140)};
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern IntPtr GetForegroundWindow();
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern uint GetWindowThreadProcessId(IntPtr handle,out uint process);
+
     bool active=true,requested=true,closed,muted=true;
     double volume=.42;
 
@@ -75,6 +81,7 @@ internal sealed class NocturneBackdrop : U.Grid
         Children.Add(stage);
         stage.Children.Add(poster);
         stage.SizeChanged+=(_,_)=>ArrangeMedia();
+        focusCheck.Tick+=CheckFocus;
         Loaded+=Attached;
         Unloaded+=Detached;
         IsVisibleChanged+=VisibilityChanged;
@@ -110,7 +117,7 @@ internal sealed class NocturneBackdrop : U.Grid
     void Unhook()
     {
         if(window==null)return;
-        foreground=false;
+        focusCheck.Stop();foreground=false;
         window.Activated-=WindowActivated;window.Deactivated-=WindowDeactivated;
         window.IsVisibleChanged-=VisibilityChanged;
         window.StateChanged-=State; window.Closed-=WindowClosed; window=null;
@@ -120,10 +127,31 @@ internal sealed class NocturneBackdrop : U.Grid
         Unhook();
         UpdatePlayback();
     }
-    void WindowActivated(object sender,EventArgs args)=>SetForeground(true);
-    void WindowDeactivated(object sender,EventArgs args)=>SetForeground(false);
-    internal void SetForeground(bool value){foreground=value;UpdatePlayback();}
-    void State(object sender,EventArgs args)=>UpdatePlayback();
+    void WindowActivated(object sender,EventArgs args){
+        focusCheck.Stop();
+        SetForeground(true);
+    }
+    void WindowDeactivated(object sender,EventArgs args){
+        // Windows may briefly report no foreground window while switching popups.
+        // Keep checking while a sibling window is active: the main window will
+        // not receive another Deactivated when the sibling loses focus.
+        if(foreground)focusCheck.Start();
+    }
+    void CheckFocus(object sender,EventArgs args){
+        if(window?.IsActive==true){focusCheck.Stop();return;}
+        var handle=GetForegroundWindow();
+        if(handle!=IntPtr.Zero && GetWindowThreadProcessId(handle,out var pid)!=0 && pid==Environment.ProcessId)return;
+        SetForeground(false);
+    }
+    internal void SetForeground(bool value){
+        if(!value)focusCheck.Stop();
+        foreground=value;UpdatePlayback();
+    }
+    void State(object sender,EventArgs args){
+        if(window?.WindowState==W.WindowState.Minimized)SetForeground(false);
+        else if(window?.IsActive==true)SetForeground(true);
+        else UpdatePlayback();
+    }
     void VisibilityChanged(object sender,W.DependencyPropertyChangedEventArgs args)=>UpdatePlayback();
     void WindowClosed(object sender,EventArgs args)=>Close();
     bool OnScreen=>!closed && active && IsLoaded && IsVisible && window!=null && window.WindowState!=W.WindowState.Minimized;

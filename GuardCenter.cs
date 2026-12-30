@@ -18,7 +18,7 @@ sealed class GuardCenter:C.StackPanel{
  public Action<string> Go;
  public Action<string[]> Rescan;
  public GuardCenter(GuardPage guard){
-  Width=814;VerticalAlignment=W.VerticalAlignment.Center;
+  MaxWidth=870;VerticalAlignment=W.VerticalAlignment.Center;
   live=Receive.Live??new Guardian();options=guard;
   var cap=Easy.Row();Easy.Banner(cap,heading,63);cap.Children.Add(heading);cap.Margin=new(0,0,0,9);Children.Add(cap);Children.Add(host);
   var banner=new C.StackPanel();banner.Children.Add(title);state.Margin=new(0,6,0,0);banner.Children.Add(state);
@@ -51,7 +51,7 @@ sealed class GuardCenter:C.StackPanel{
   banner.Children.Add(actions);
   var hero=Easy.Card(banner);hero.Background=SectorArt.Header();title.Foreground=state.Foreground=stats.Foreground=M.Brushes.White;hero.Padding=new(20,15,20,15);hero.Margin=new(0,9,6,8);overview.Children.Add(hero);
   void Row(string caption,C.TextBlock value){
-   var row=Easy.Row();var key=Easy.Text(caption,14,true);key.Width=170;value.Width=596;row.Children.Add(key);row.Children.Add(value);overview.Children.Add(Easy.Card(row));
+   var row=Easy.Row();var key=Easy.Text(caption,14,true);key.Width=170;value.Width=516;row.Children.Add(key);row.Children.Add(value);overview.Children.Add(Easy.Card(row));
   }
   Row("Windows 防火墙",firewall);Row("已登记的杀毒软件",providers);Row("本地文件检查",engine);
   var mode=new C.CheckBox{Content=GentleMode.Label,Width=154,FontWeight=W.FontWeights.SemiBold,ToolTip=GentleMode.Hint};
@@ -66,7 +66,7 @@ sealed class GuardCenter:C.StackPanel{
   overview.Unloaded+=(_,_)=>GentleMode.Changed-=SyncMode;SyncMode();
   var note=Easy.Text("登记信息不能证明软件正在保护。系统防火墙仍由 Windows 执行。",13);
   note.Margin=new(4,4,0,10);overview.Children.Add(note);
-  var header=Easy.Row();var label=Easy.Text("守护记录   ·   最近 7 天，最多 100 条",15,true);label.Width=695;header.Children.Add(label);
+  var header=Easy.Row();var label=Easy.Text("守护记录   ·   最近 7 天，最多 100 条",15,true);label.Width=586;header.Children.Add(label);
   header.Children.Add(Easy.Button("清空记录",()=>{
    if(W.MessageBox.Show("仅清空本页记录，待处理提醒和隔离文件会保留。","清空记录",W.MessageBoxButton.YesNo,W.MessageBoxImage.Question,W.MessageBoxResult.No)==W.MessageBoxResult.Yes){live.ClearEvents();last=null;Update();}
   }));

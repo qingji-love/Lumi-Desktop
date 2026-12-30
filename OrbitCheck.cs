@@ -178,6 +178,13 @@ sealed partial class Nest {
         if(File.Exists(example)){
             var cache=Path.Combine(skinFolder,"preview");themeCache.Add(cache);
             var full=ReadTheme(example,cache);
+            var lookFile=Path.Combine(skinFolder,"appearance.zip");
+            WriteLook(full,lookFile);
+            var previewPath=Path.Combine(skinFolder,"look-preview");themeCache.Add(previewPath);
+            var original=CompanionSkin.Gemini();
+            var lookOnly=ReadTheme(lookFile,previewPath,original);
+            Require(lookOnly.Avatar==original.Avatar&&lookOnly.Lines==original.Lines&&lookOnly.Brand==full.Brand&&File.Exists(lookOnly.Theme.Detail),"Appearance round trip");
+            File.Delete(lookFile);
             OpenWardrobe();AddRole(full);
             Require(menuArt.Background!=null&&workD.Background!=null&&appearance.Theme.OrbitSpeed==1.8,"Theme preview");
             await SaveWardrobe();
@@ -312,7 +319,9 @@ sealed partial class Nest {
         var disks=(C.Expander)proc.FindName("physical");
         double normalHeight=grid.ActualHeight;disks.IsExpanded=true;await Task.Delay(180);
         Require(grid.ActualHeight<normalHeight&&grid.ActualHeight>=124,"Disk details leave room for rows");disks.IsExpanded=false;
-        Navigate("aid");await Task.Delay(400);Require(sampleC.Opacity>.99&&sampleD.Opacity<.01&&sky.Playing,"D to C");
+        Navigate("aid");
+        for(int retry=0;retry<40&&(sampleC.Opacity<=.99||sampleD.Opacity>=.01);retry++)await Task.Delay(50);
+        Require(sampleC.Opacity>.99&&sampleD.Opacity<.01&&sky.Playing,"D to C");
         sky.RestorePlayback(true,true);sky.Volume=volumeBeforeCheck;
         ToOrbit();await Task.Delay(380);
         Require(sectorOpen&&sectorIndex==4,"Current planet on return");

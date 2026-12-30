@@ -12,8 +12,8 @@ sealed class JournalView:C.StackPanel {
  bool loading;
  public JournalView(){
   
-  var top=Row();Children.Add(top);
-  var title=Text("系统日志",24,true);Easy.Banner(top,title);title.Width=536;top.Children.Add(title);
+  Width=786;filter.VerticalAlignment=W.VerticalAlignment.Center;var top=Row();Children.Add(top);
+  var title=Text("系统日志",24,true);Easy.Banner(top,title);title.Width=397;top.Children.Add(title);
   top.Children.Add(filter);filter.Margin=new(0,0,12,0);
   top.Children.Add(copy=Button("复制当前记录",()=>{
    if(shown.Length==0)return;
@@ -22,7 +22,7 @@ sealed class JournalView:C.StackPanel {
   }));
   top.Children.Add(Button("刷新",()=>Show(null)));
   note.Margin=new(0,14,0,18);Children.Add(note);
-  Children.Add(new C.ScrollViewer{Content=lines,Height=410,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto});
+  Children.Add(new C.ScrollViewer{Content=lines,MaxHeight=410,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto});
   filter.SelectionChanged+=(_,_)=>Render();
  }
  public async void Show(MachineCheck data){

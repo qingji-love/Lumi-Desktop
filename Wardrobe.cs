@@ -84,9 +84,10 @@ sealed partial class Nest {
             VerticalScrollBarVisibility=U.ScrollBarVisibility.Auto});
         U.Grid.SetRow(skinScroll,1);
         var pack=Put(form,Line(),0,0,0,8);
-        Put(pack,KeyButton("导入整套主题，预览后保存",Type("一键整套换肤",14,White,true),ImportTheme,138,34)).Background=Brush("#405995D0");
+        Put(pack,KeyButton("导入主题，预览后保存",Type("导入主题",14,White,true),ImportTheme,102,34)).Background=Brush("#405995D0");
+        Put(pack,KeyButton("仅导出外观和音乐，不含角色与签名",Type("导出主题",13,Ice),ExportTheme,99,34),6);
         Put(pack,KeyButton("配置表与主题包示例",Type("主题配置表 ↗",13,Ice),ThemeGuide,126,34),8);
-        Put(form,Type("导入后点「保存并应用」。取消可恢复原主题。",12,Dim),0,0,0,10);
+        Put(form,Type("导出不含角色与签名。导入后点「保存并应用」。",12,Dim),0,0,0,10);
         Closed+=(_,_)=>ClearThemes();
         var roles=Put(form,new U.Grid());
         var meta=Put(roles,Line());meta.HorizontalAlignment=H.Left;
@@ -186,7 +187,7 @@ sealed partial class Nest {
         appearance=person;refreshHand?.Invoke();
         TaskLoad.ManagerName=person.Brand;processes?.RefreshName?.Invoke();
         brandText.Text=person.Brand;brandText.ToolTip=person.Brand;
-        Title=person.Brand+" · "+(person.Title=="LUMI"?"银河余音":person.Title)+"  1.00.1";
+        Title=person.Brand+" · "+(person.Title=="LUMI"?"银河余音":person.Title)+"  1.1.0";
         chatButton.ToolTip="和"+person.Name+"聊聊";
         W.Automation.AutomationProperties.SetName(chatButton,(string)chatButton.ToolTip);
         coverText.Text=person.Title;

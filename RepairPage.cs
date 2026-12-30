@@ -52,7 +52,7 @@ sealed class RepairPage : C.UserControl {
         <TextBlock x:Name="impact" Foreground="#BCCDE6" LineHeight="21" Margin="0,6,0,0"/>
        </StackPanel>
       </Border>
-      <TextBlock x:Name="attention" Margin="0,12,0,0" LineHeight="21" FontSize="13" Foreground="#BCCDE6"/>
+      <TextBlock x:Name="attention" Margin="0,12,0,0" LineHeight="21" FontSize="14" Foreground="#BCCDE6"/>
      </StackPanel>
      <StackPanel Grid.Row="2">
       <TextBlock x:Name="prompt" FontSize="12" Foreground="#BCCDE6" Margin="0,0,0,9"/>
@@ -64,8 +64,8 @@ sealed class RepairPage : C.UserControl {
   <DockPanel Grid.Row="2" Margin="0,14,0,0" VerticalAlignment="Center">
    <Button DockPanel.Dock="Right" x:Name="reload" Content="刷新配置" VerticalAlignment="Center" Margin="12,0,0,0"/>
    <StackPanel VerticalAlignment="Center">
-    <TextBlock x:Name="stamp" FontSize="13" FontWeight="SemiBold" Foreground="#A8D4FF"/>
-    <TextBlock x:Name="message" FontSize="13" LineHeight="20" Foreground="#BCCDE6" Margin="0,4,0,0"/>
+    <TextBlock x:Name="stamp" FontSize="14" FontWeight="SemiBold" Foreground="#A8D4FF"/>
+    <TextBlock x:Name="message" FontSize="14" LineHeight="20" Foreground="#BCCDE6" Margin="0,4,0,0"/>
    </StackPanel>
   </DockPanel>
  </Grid>

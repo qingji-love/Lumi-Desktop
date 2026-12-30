@@ -2,9 +2,9 @@ using C=System.Windows.Controls;
 using W=System.Windows;
 using System.Diagnostics;
 sealed partial class FileAssistant:C.StackPanel{
- readonly C.StackPanel content=new(),bar=Easy.Row();
+ readonly C.StackPanel content=new();readonly C.WrapPanel bar=new();
  readonly C.TextBlock status=Easy.Text("",13);
- readonly C.ScrollViewer scroll=new(){Height=350,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto};
+ readonly C.ScrollViewer scroll=new(){MaxHeight=710,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto};
  readonly string[] labels=["大文件","重复文件","软件缓存","微信与 QQ","搬家与恢复"];
  readonly C.Button cancel;
  CancellationTokenSource current;
@@ -21,9 +21,9 @@ sealed partial class FileAssistant:C.StackPanel{
  public void InvalidateScan(){rows=[];root="";matches=[];RefreshFiles();}
  public FileAssistant(){
   VerticalAlignment=W.VerticalAlignment.Center;
-  var line=Easy.Row();line.Background=SectorArt.Header();line.Height=68;title.Foreground=W.Media.Brushes.White;title.Margin=new(20,0,0,0);title.Width=907;line.Children.Add(title);
-  line.Children.Add(cancel=Easy.Button("停止任务",()=>current?.Cancel()));cancel.IsEnabled=false;cancel.Visibility=W.Visibility.Hidden;Children.Add(line);
-  bar.Margin=new(0,17,0,5);Children.Add(bar);status.Margin=new(0,9,0,9);Children.Add(status);scroll.Content=content;Children.Add(scroll);Show(0);
+  var line=new C.DockPanel();line.Background=SectorArt.Header();line.Height=52;title.Foreground=W.Media.Brushes.White;title.Margin=new(20,0,0,0);
+  line.Children.Add(cancel=Easy.Button("停止任务",()=>current?.Cancel()));C.DockPanel.SetDock(cancel,C.Dock.Right);line.Children.Add(title);cancel.IsEnabled=false;cancel.Visibility=W.Visibility.Hidden;Children.Add(line);
+  bar.Margin=new(0,9,0,5);Children.Add(bar);status.Margin=new(0,9,0,9);Children.Add(status);scroll.Content=content;Children.Add(scroll);Show(0);
  }
  static string Pick(string title){
   var d=new Microsoft.Win32.OpenFolderDialog{Title=title};return d.ShowDialog()==true?d.FolderName:null;
@@ -33,7 +33,7 @@ sealed partial class FileAssistant:C.StackPanel{
  }
  void Say(string text){status.Text=text;status.ToolTip=text;}
  void Info(string title,string text){
-  var pair=Easy.Pair(title,text,750);var desc=(C.TextBlock)pair.Children[1];desc.TextWrapping=W.TextWrapping.Wrap;desc.FontSize=13;content.Children.Add(Easy.Card(pair));
+  var pair=Easy.Pair(title,text,double.NaN);var desc=(C.TextBlock)pair.Children[1];desc.TextWrapping=W.TextWrapping.Wrap;desc.FontSize=15;desc.Foreground=ToolVisuals.B("#DBEEFF");content.Children.Add(Easy.Card(pair));
  }
  static bool Confirm(string s)=>W.MessageBox.Show(s,"请确认",W.MessageBoxButton.YesNo,W.MessageBoxImage.Question,W.MessageBoxResult.No)==W.MessageBoxResult.Yes;
  async void Work(Func<CancellationToken,Task> action){
@@ -77,16 +77,16 @@ sealed partial class FileAssistant:C.StackPanel{
   Say(root.Length==0?"一次扫描可查看大文件、重复文件、软件缓存和聊天资料。":$"已查看 {rows.Count:N0} 个文件   ·   跳过 {skipped:N0} 项   ·   下方按大小排序，右侧按钮可打开文件位置。");
   if(root.Length==0){
    Info("选择要扫描的位置",page switch{0=>"大文件按占用排序，显示 100 MiB 以上的前 200 项。",1=>"先按大小筛选，再核对内容。扫描不会自动删除文件。",2=>"可以扫描磁盘，或直接查找当前用户的应用缓存。",_=>"按类型查看聊天资料。备份和迁移聊天记录请使用原软件。"});
-   foreach(var disk in DriveInfo.GetDrives())try{
+   var disks=new C.Primitives.UniformGrid{Columns=2};content.Children.Add(disks);foreach(var disk in DriveInfo.GetDrives())try{
     if(disk.DriveType!=DriveType.Fixed||!disk.IsReady)continue;
     long free=disk.AvailableFreeSpace,total=disk.TotalSize;
     var line=new C.DockPanel{LastChildFill=true};
     var symbol=ToolVisuals.Symbol("\uEDA2","#1BAACFFF","#A8D4FF",36);symbol.Margin=new(2,0,12,0);line.Children.Add(symbol);
-    var name=Easy.Text(disk.Name[..2]+"  "+(disk.VolumeLabel.Length>0?disk.VolumeLabel:"本地磁盘"),16,true);name.Width=158;line.Children.Add(name);
-    var p=new C.StackPanel{Margin=new(0,0,30,0)};
+    var name=Easy.Text(disk.Name[..2]+"  "+(disk.VolumeLabel.Length>0?disk.VolumeLabel:"本地磁盘"),16,true);
+    var p=new C.StackPanel{Margin=new(0,7,8,7)};p.Children.Add(name);name.Margin=new(0,0,0,6);
     p.Children.Add(Easy.Text($"可用 {SweepItem.Format(free)}   /   总共 {SweepItem.Format(total)}",13));
     p.Children.Add(new C.ProgressBar{Height=3,Margin=new(0,6,0,0),Maximum=total,Value=total-free,Foreground=free<total/10?W.Media.Brushes.IndianRed:ToolVisuals.B("#A8D4FF"),Background=ToolVisuals.B("#24D3E6FF"),BorderThickness=new(0)});
-    var scan=Easy.Button("扫描此盘",()=>Scan(disk.Name));C.DockPanel.SetDock(scan,C.Dock.Right);line.Children.Add(scan);line.Children.Add(p);content.Children.Add(Easy.Card(line));
+    var scan=Easy.Button("扫描此盘",()=>Scan(disk.Name));C.DockPanel.SetDock(scan,C.Dock.Right);line.Children.Add(scan);line.Children.Add(p);disks.Children.Add(Easy.Card(line));
    }catch(IOException){}
    return;
   }
@@ -102,7 +102,7 @@ sealed partial class FileAssistant:C.StackPanel{
    Info(chat?"聊天记录优先保留":"这些空间可能属于谁？",chat?"支持微信、QQ 常见目录。建议在聊天软件里备份、清理或迁移记录。自定义位置请选包含账号资料的文件夹。":"按常见目录和名称估计来源。缓存可能含离线内容，请先关闭软件，再逐项检查。");
    var groups=rows.Where(r=>chat?Chat(r.File)!=null:Cache(r)).GroupBy(r=>chat?Chat(r.File)+"  ·  "+ChatKind(r):Plain.Origin(r.File)).OrderByDescending(g=>g.Sum(x=>x.Bytes));
    foreach(var g in groups.Take(150)){
-    var row=Easy.Row();row.Children.Add(Easy.Pair(g.Key+"    "+SweepItem.Format(g.Sum(x=>x.Bytes)),g.Count()+" 个文件    "+Path.GetDirectoryName(g.First().File),880));
+    var row=Easy.Row();row.Children.Add(Easy.Pair(g.Key+"    "+SweepItem.Format(g.Sum(x=>x.Bytes)),g.Count()+" 个文件    "+Path.GetDirectoryName(g.First().File),588));
     row.Children.Add(Easy.Button("查看文件",()=>{content.Children.Clear();scroll.ScrollToTop();content.Children.Add(Easy.Button("返回分类",Results));Say("按大小列出前 200 个文件。");foreach(var x in g.OrderByDescending(x=>x.Bytes).Take(200))Item(x,Plain.Explain(x).use);}));
     content.Children.Add(Easy.Card(row));
    }
@@ -110,7 +110,7 @@ sealed partial class FileAssistant:C.StackPanel{
   if(root.Length>0&&content.Children.Count==1)Info("这个范围内没有匹配项","可尝试选择其他文件夹。");
  }
  void Item(SweepItem r,string note){
-  var line=Easy.Row();line.Children.Add(Easy.Pair(r.Name+"   ·   "+r.Size,r.File,766));line.Children.Add(Easy.Button("位置",()=>Open(r.File,true)));
+  var line=Easy.Row();line.Children.Add(Easy.Pair(r.Name+"   ·   "+r.Size,r.File,575));line.Children.Add(Easy.Button("位置",()=>Open(r.File,true)));
   if(page==2&&r.Eligible&&Chat(r.File)==null)line.Children.Add(Easy.Button("暂存",()=>{if(!Confirm($"关闭软件并确认不再需要这份缓存后，移入暂存区？\n{r.File}\n可能需要重新下载离线内容。"))return;new SweepEngine().Hold(r);Maintenance.Log("暂存缓存");rows.Remove(r);Results();Say("已暂存。可在文件小助手的清理暂存区恢复。");}));
   else if(r.Eligible&&Chat(r.File)==null)line.Children.Add(Easy.Button("搬所在目录",()=>{source=Path.GetDirectoryName(r.File);parent="";OpenMove?.Invoke();}));
   var stack=new C.StackPanel();stack.Children.Add(line);stack.Children.Add(Easy.Text(note,13,false,"#BCCDE6"));content.Children.Add(Easy.Card(stack));
@@ -187,7 +187,7 @@ sealed partial class FileAssistant:C.StackPanel{
     var box=new C.CheckBox{IsEnabled=!keep,IsChecked=chosen.Contains(x.File),VerticalAlignment=W.VerticalAlignment.Center,Margin=new(8,0,14,0)};
     box.Click+=(_,_)=>{if(box.IsChecked==true)chosen.Add(x.File);else chosen.Remove(x.File);Summary();};
     row.Children.Add(box);
-    row.Children.Add(Easy.Pair($"第 {p.group} 组 · {(keep?"保留最新":"副本")} · {new DateTime(x.Modified,DateTimeKind.Utc).ToLocalTime():yyyy-MM-dd HH:mm:ss} · {x.Size} · {x.Name}",x.File,820));
+    row.Children.Add(Easy.Pair($"第 {p.group} 组 · {(keep?"保留最新":"副本")} · {new DateTime(x.Modified,DateTimeKind.Utc).ToLocalTime():yyyy-MM-dd HH:mm:ss} · {x.Size} · {x.Name}",x.File,600));
     row.Children.Add(Easy.Button("位置",()=>Open(x.File,true)));content.Children.Add(Easy.Card(row));
    }
    Summary();

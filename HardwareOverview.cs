@@ -16,7 +16,7 @@ sealed class HardwareOverview:C.UserControl{
  internal IHardwareInventory Inventory{get;set;}=DiskLabels.Store;
  internal bool ShowingHardware=>!reading&&entries.Length>0;
  public HardwareOverview(){
-  Width=1032;Height=646;
+  Width=794;
   var root=new C.StackPanel();Content=root;
   var head=new C.DockPanel{Height=86};root.Children.Add(head);
   var actions=Row();actions.VerticalAlignment=W.VerticalAlignment.Center;
@@ -62,10 +62,10 @@ sealed class HardwareOverview:C.UserControl{
  void Render(){
   body.Children.Clear();view.ScrollToTop();
   if(entries.Length==0){Message("没有可显示的硬件信息，请检查 Windows 管理服务后重试。");return;}
-  body.Children.Add(Sheet());
+  body.Children.Add(Sheet(772));
  }
- C.Border Sheet(){
-  var sheet=new C.StackPanel{Width=1008};
+ C.Border Sheet(double paperWidth=1008){
+  var sheet=new C.StackPanel{Width=paperWidth};
   var sky=new C.Grid{Height=100,ClipToBounds=true,Background=B("#152341")};
   sky.Children.Add(new C.Image{Source=SectorArt.Survey(),Stretch=M.Stretch.UniformToFill});
   sky.Children.Add(new C.Image{Source=SectorTerrain.Draw(0),Height=140,Margin=new(0,-20,26,-20),HorizontalAlignment=W.HorizontalAlignment.Right});
@@ -93,7 +93,7 @@ sealed class HardwareOverview:C.UserControl{
    C.Grid.SetColumn(lines,1);box.Children.Add(lines);
    col.Children.Add(new C.Border{Child=box,BorderBrush=B("#E2E8F6"),BorderThickness=new(0,0,0,1)});
   }
-  return new C.Border{Child=sheet,Background=M.Brushes.White,Width=1008};
+  return new C.Border{Child=sheet,Background=M.Brushes.White,Width=paperWidth};
  }
  internal Bmp.BitmapSource Picture(){
   var page=Sheet();

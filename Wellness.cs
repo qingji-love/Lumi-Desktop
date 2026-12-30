@@ -28,15 +28,15 @@ sealed class Wellness:C.StackPanel{
  string summary;
  bool busy;
  public Wellness(Action<string> nav){
-  go=nav;Width=814;VerticalAlignment=W.VerticalAlignment.Center;
-  var head=Easy.Row();Children.Add(head);var label=Easy.Text("健康体检",24,true);Easy.Banner(head,label);label.Width=226;head.Children.Add(label);
+  go=nav;VerticalAlignment=W.VerticalAlignment.Center;
+  var head=Easy.Row();Children.Add(head);var label=Easy.Text("健康体检",24,true);Easy.Banner(head,label,54);label.Width=156;head.Children.Add(label);
   head.Children.Add(Easy.Button("性能监控",()=>go("health")));
   head.Children.Add(Easy.Button("系统日志  ›",()=>go("journal")));
   head.Children.Add(Easy.Button("启动项与恢复",()=>go("startup")));
   head.Children.Add(Easy.Button("刷新",Refresh));
   head.Children.Add(cloud=Easy.Button("请 AI 分析",Ask));cloud.IsEnabled=false;
   state.Margin=new(0,10,0,12);Children.Add(state);
-  Children.Add(new C.ScrollViewer{Content=rows,Height=488,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto});
+  Children.Add(rows);
  }
  public static async Task<MachineCheck> Read(){
   using var source=typeof(Wellness).Assembly.GetManifestResourceStream("Lumi.Wellness.ps1");
@@ -68,7 +68,7 @@ sealed class Wellness:C.StackPanel{
   return "近 24 小时暂无可用体检记录，可在实时体检页开启本地日志。";
  }
  void Card(string title,string value,string hint){
-  var p=new C.StackPanel();var header=Easy.Row();var t=Easy.Text(title,15,true);t.Width=388;header.Children.Add(t);header.Children.Add(Easy.Text(value,14,true,"#A8D4FF"));p.Children.Add(header);
+  var p=new C.StackPanel();var header=Easy.Row();var t=Easy.Text(title,15,true);t.Width=title.Length>12?340:228;t.Margin=new(0,0,18,0);t.ToolTip=title;header.Children.Add(t);header.Children.Add(Easy.Text(value,14,true,"#A8D4FF"));p.Children.Add(header);
   var h=Easy.Text(hint,13,false,"#BCCDE6");h.Margin=new(0,5,0,0);h.TextWrapping=W.TextWrapping.Wrap;p.Children.Add(h);
   var tile=Easy.Card(p);rows.Children.Add(tile);Easy.Reveal(tile,Math.Min(150,rows.Children.Count*30));
  }
@@ -76,10 +76,10 @@ sealed class Wellness:C.StackPanel{
   if(busy)return;busy=true;
   if(Snapshot==null){
    rows.Children.Clear();
-   foreach(var name in new[]{"开机速度","温度快照","磁盘健康与 SMART","系统事件"}){
-    var waiting=Easy.Pair(name,"正在读取 Windows 提供的数据…",748);
+   var cards=new C.Primitives.UniformGrid{Columns=2};rows.Children.Add(cards);foreach(var name in new[]{"开机速度","温度快照","磁盘健康与 SMART","系统事件"}){
+    var waiting=Easy.Pair(name,"正在读取 Windows 提供的数据…",double.NaN);
     waiting.Children.Add(new C.ProgressBar{IsIndeterminate=true,Height=3,Margin=new(0,10,0,2),Foreground=SectorArt.Ink("#6476CF")});
-    var tile=Easy.Card(waiting);rows.Children.Add(tile);Easy.Reveal(tile,rows.Children.Count*35);
+    var tile=Easy.Card(waiting);tile.Padding=new(18,22,18,22);cards.Children.Add(tile);Easy.Reveal(tile,cards.Children.Count*35);
    }
   }
   cloud.IsEnabled=false;state.Text="正在读取最近开机、磁盘和系统事件…";

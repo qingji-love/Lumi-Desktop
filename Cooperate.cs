@@ -89,7 +89,7 @@ sealed partial class Wall{
   var state=Easy.Text("读取中…",14,true);Easy.Banner(header,state);state.Width=338;header.Children[0].SetValue(W.FrameworkElement.MarginProperty,new W.Thickness(16,0,0,0));header.Children.Add(state);
   header.Children.Add(Easy.Button("刷新",Inbox));incoming.Children.Add(header);
   var tip=Easy.Text("Windows 负责拦截。龙龙只能提醒系统有记录的事件，可能漏报。历史记录不表示现在还被拦截。",13);
-  tip.TextWrapping=W.TextWrapping.Wrap;tip.Width=788;tip.Margin=new(0,14,0,12);incoming.Children.Add(tip);
+  tip.TextWrapping=W.TextWrapping.Wrap;tip.MaxWidth=788;tip.Margin=new(0,14,0,12);incoming.Children.Add(tip);
   var list=new C.StackPanel();incoming.Children.Add(new C.ScrollViewer{Height=345,Content=list,VerticalScrollBarVisibility=C.ScrollBarVisibility.Auto});
   try{
    if(!Cooperate.Running){
@@ -106,7 +106,7 @@ sealed partial class Wall{
    }));
    foreach(dynamic r in Policy().Rules)if(InRule(r)){
     string id=r.Name,path=r.ApplicationName;
-    var row=Easy.Row();row.Children.Add(Easy.Pair("龙龙的专用网络例外  ·  "+r.LocalPorts,path,860));
+    var row=Easy.Row();row.Children.Add(Easy.Pair("龙龙的专用网络例外  ·  "+r.LocalPorts,path,491));
     row.Children.Add(Easy.Button("撤销例外",()=>{
      if(W.MessageBox.Show("撤销此例外？\n"+path,"网络权限",W.MessageBoxButton.YesNo)!=W.MessageBoxResult.Yes)return;
      dynamic rules=Policy().Rules;dynamic rule=rules.Item(id);if(InRule(rule)&&rule.ApplicationName==path)rules.Remove(id);Inbox();
@@ -118,7 +118,7 @@ sealed partial class Wall{
    foreach(var hit in hits){
     var row=Easy.Row();var proto=hit.Protocol==6?"TCP":"UDP";
     bool valid=hit.Port is >0 and <=65535&&hit.Protocol is 6 or 17&&Path.IsPathFullyQualified(hit.Path)&&!hit.Path.StartsWith("\\")&&hit.Path.EndsWith(".exe",StringComparison.OrdinalIgnoreCase)&&!hit.Path.Contains('%');
-    row.Children.Add(Easy.Pair($"{Path.GetFileName(hit.Path)}   ·   {hit.When:yyyy-MM-dd HH:mm}   ·   {(valid?proto+" "+hit.Port:"端口未知")}   ·   {hit.Id}",hit.Path,848));
+    row.Children.Add(Easy.Pair($"{Path.GetFileName(hit.Path)}   ·   {hit.When:yyyy-MM-dd HH:mm}   ·   {(valid?proto+" "+hit.Port:"端口未知")}   ·   {hit.Id}",hit.Path,478));
     if(valid)row.Children.Add(Easy.Button("允许局域网…",()=>Allow(hit)));
     list.Children.Add(Easy.Card(row));
    }

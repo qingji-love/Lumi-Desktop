@@ -5,7 +5,7 @@ sealed partial class Processes:C.UserControl{
  <StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Typography.NumeralAlignment="Tabular">
   <DockPanel Height="46" TextElement.Foreground="White"><Button VerticalAlignment="Center" Margin="0,0,14,0" DockPanel.Dock="Right" x:Name="stop" Content="结束选中进程…" Foreground="#FFD4DE" IsEnabled="False"/><TextBox DockPanel.Dock="Right" x:Name="filter" Width="172" Padding="7" Background="#260A1020" BorderBrush="#48DAEAFF" VerticalAlignment="Center" Foreground="#F1F6FF" Margin="10,0" ToolTip="按名称、文件名或 PID 搜索"/><TextBlock DockPanel.Dock="Right" Text="搜索" VerticalAlignment="Center"/><Button DockPanel.Dock="Right" x:Name="self" VerticalAlignment="Center" Content="只看小龙娘管家" Margin="0,0,20,0" Background="#1F8ECBFF" BorderBrush="#73B2DCFF" Foreground="#8ECBFF"/><TextBlock Text="进程与资源" Margin="0" VerticalAlignment="Center" FontSize="24" FontWeight="Bold"/></DockPanel>
   <UniformGrid x:Name="cards" Columns="5" Margin="0,6,0,4" Height="79"/>
-  <Expander x:Name="physical" Header="物理磁盘详情" Foreground="#C6D7F0" FontSize="12" Margin="0,2,0,4">
+  <Expander x:Name="physical" Header="物理磁盘详情" Foreground="#C6D7F0" FontSize="14" Margin="0,2,0,4">
    <Expander.Template><ControlTemplate TargetType="Expander">
     <StackPanel>
      <ToggleButton HorizontalAlignment="Left" Cursor="Hand" IsChecked="{Binding IsExpanded,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
@@ -29,7 +29,7 @@ sealed partial class Processes:C.UserControl{
    <Style TargetType="ScrollBar"><Setter Property="Width" Value="7"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#5495CAFF" CornerRadius="3" Margin="1"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track></ControlTemplate></Setter.Value></Setter></Style>
    <Style TargetType="DataGridRow"><Setter Property="BorderThickness" Value="0,0,0,1"/><Setter Property="BorderBrush"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#00DAEAFF"/><GradientStop Color="#2EDAEAFF" Offset=".12"/><GradientStop Color="#2EDAEAFF" Offset=".88"/><GradientStop Color="#00DAEAFF" Offset="1"/></LinearGradientBrush></Setter.Value></Setter><Setter Property="Foreground" Value="#F1F6FF"/><Style.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#1F8ECBFF"/></Trigger></Style.Triggers></Style><Style TargetType="DataGridCell"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border Padding="4,0" Background="{TemplateBinding Background}"><ContentPresenter VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="#328ECBFF"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></DataGrid.Resources>
   <DataGrid.Columns>
-    <DataGridTemplateColumn Header="进程名称" Width="2.4*" SortMemberPath="Name"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Orientation="Horizontal"><Image Source="{Binding Icon}" Width="18" Height="18" Margin="8,0"/><TextBlock VerticalAlignment="Center" Width="225" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+    <DataGridTemplateColumn Header="进程名称" Width="2.4*" SortMemberPath="Name"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Orientation="Horizontal"><Image Source="{Binding Icon}" Width="18" Height="18" Margin="8,0"/><TextBlock VerticalAlignment="Center" MaxWidth="155" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
     <DataGridTextColumn Header="PID" Binding="{Binding Id}" Width="0.7*"/>
     <DataGridTextColumn Header="CPU %" Binding="{Binding Cpu,StringFormat=N1}" Width="0.8*"/>
     <DataGridTextColumn Header="内存 MiB" Binding="{Binding Ram,StringFormat=N1}" Width="1.1*"/>
@@ -38,8 +38,8 @@ sealed partial class Processes:C.UserControl{
     <DataGridTextColumn Header="显存 MiB" SortMemberPath="Video" Binding="{Binding VideoText}" Width="1.1*"/>
    </DataGrid.Columns>
   </DataGrid></Border>
-  <TextBlock FontSize="12" Foreground="#BCCDE6" Margin="0,12,0,0" Text="点击上方指标或列名排序。进程 I/O 包含文件、设备和网络读写。顶部磁盘为最忙物理盘活动率与总吞吐，GPU 为最忙引擎，显存为专用显存。"/>
-  <TextBlock FontSize="12" Foreground="#BCCDE6" Margin="0,5,0,0" Text="* 为专用计数异常时的本地显存参考值。空白表示暂无数据。系统目录、关键进程和管家自身受保护。"/>
+  <TextBlock FontSize="14" Foreground="#BCCDE6" Margin="0,12,0,0" Text="点击上方指标或列名排序。进程 I/O 包含文件、设备和网络读写。顶部磁盘为最忙物理盘活动率与总吞吐，GPU 为最忙引擎，显存为专用显存。"/>
+  <TextBlock FontSize="14" Foreground="#BCCDE6" Margin="0,5,0,0" Text="* 为专用计数异常时的本地显存参考值。空白表示暂无数据。系统目录、关键进程和管家自身受保护。"/>
  </StackPanel>
  """;
  record Line(TaskLoad Task){
