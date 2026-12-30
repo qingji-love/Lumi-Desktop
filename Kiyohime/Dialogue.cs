@@ -56,10 +56,6 @@ sealed partial class Nest{
     b.ToolTip=null;b.Focusable=false;
    }
    if(tool.StartsWith("HIDE")){
-    owner.wave=Put(commands,Line());owner.wave.Width=42;
-    for(int i=0;i<7;i++)Put(owner.wave,new U.Border{Width=3,Height=3,VerticalAlignment=V.Center,CornerRadius=new(2),Background=Brush(Sand)},1);
-    owner.wave.Visibility=W.Visibility.Hidden;
-    owner.levelTimer.Tick+=(_,_)=>owner.ShowLevel();
     var voiceText=Type("",16,"#FFE6AE");
     var toggle=Put(commands,KeyButton("切换清姬语音",voiceText,()=>owner.ToggleSeaVoice(),88,27));
     toggle.Focusable=false;

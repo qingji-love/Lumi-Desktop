@@ -216,8 +216,8 @@ sealed partial class Nest {
     for(int i=0;i<20;i++)Confirm(Quote(i)==voicedLines[i]&&File.Exists(Path.Combine(KiyohimeRuntime.Root,"SeaVoice",i.ToString("D2")+".wav")),"voice "+i);
     VoiceLine(Quote(0));
     if(seaVoice!=null)seaVoice.IsMuted=true;
-    for(int n=0;n<50&&!levelTimer.IsEnabled;n++)await Task.Delay(100);
-    Confirm(seaVoice?.HasAudio==true&&levelTimer.IsEnabled,"voice playback");
+    for(int n=0;n<50&&seaVoice?.HasAudio!=true;n++)await Task.Delay(100);
+    Confirm(seaVoice?.HasAudio==true,"voice playback");
     StopSeaVoice();
     if(nightSea&&Scenes.NightFx){
       sky.Volume=0;sky.SetForeground(true);sky.RestorePlayback(true,false);

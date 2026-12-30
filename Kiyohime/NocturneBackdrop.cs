@@ -276,25 +276,19 @@ internal sealed class NocturneBackdrop : U.Grid
     internal void SetEffects(bool enabled,U.MediaElement overlay){
         filmEffects=enabled;effectOverlay=overlay;Mix();
     }
-    double speechGain=1;
-    internal void Speaking(bool active){
-        if(closed)return;
-        speechGain=active?.3:1;
-        Mix();
-    }
     void Mix()
     {
         if(film!=null){
             film.Player.IsMuted=muted || !film.Opened || (filmEffects ? effectOverlay!=null || !foreground : music!=null);
-            film.Player.Volume=volume*speechGain;
+            film.Player.Volume=volume;
         }
         if(effectOverlay!=null){
             effectOverlay.IsMuted=!filmEffects || muted || !foreground || !requested || !OnScreen;
-            effectOverlay.Volume=volume*speechGain;
+            effectOverlay.Volume=volume;
         }
         if(music!=null){
             music.Player.IsMuted=muted || !music.Opened;
-            music.Player.Volume=volume*speechGain;
+            music.Player.Volume=volume;
         }
     }
     void UpdatePlayback()
