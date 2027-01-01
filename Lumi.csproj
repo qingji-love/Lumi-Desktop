@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 <PropertyGroup><DefaultItemExcludes>$(DefaultItemExcludes);素材源档/**;离线安装/InnoSetup/**</DefaultItemExcludes>
-<TargetFramework>net8.0-windows</TargetFramework><Version>1.1.0</Version><OutputType>WinExe</OutputType><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
+<TargetFramework>net8.0-windows</TargetFramework><Version>1.1.1</Version><OutputType>WinExe</OutputType><UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms>
 <AssemblyTitle>小龙娘管家</AssemblyTitle><Product>小龙娘管家</Product><Description>小龙娘管家 · 银河余音</Description>
 <ApplicationIcon>Lumi.ico</ApplicationIcon>
 <ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks><ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>

@@ -1,16 +1,18 @@
 # Lumi Desktop
 
-**小龙娘管家 · 银河余音**　｜　1.1.0　｜　Windows 10 / 11 x64　｜　.NET 8 · WPF · WinForms
+**小龙娘管家 · 银河余音**　｜　1.1.1　｜　Windows 10 / 11 x64　｜　.NET 8 · WPF · WinForms
 
 轻点星空，等小龙娘抬起手，再点掌心的星钻。六个入口沿星轨展开。你可以查看电脑状态、排查网络问题，也可以回到桌面，换一位陪你工作的伙伴。
 
 ![模拟 Windows 桌面中的星轨仪表盘](preview.jpg)
 
-[下载安装包 · Windows x64](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-1.1.0-Public-Setup-x64.exe)　｜　[完整源码与素材](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-Desktop-1.1.0-full.zip)
+[下载安装包 · Windows x64](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.1-kiyohime/Lumi-1.1.1-Kiyohime-Setup-x64.exe)　｜　[原版 1.1.0 素材来源](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-Desktop-1.1.0-full.zip)
 
-## 1.1.0 清姬主题专属适配
+## 1.1.1 清姬主题专属适配
 
-[适配版安装包](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0-kiyohime/Lumi-1.1.0-Kiyohime-Setup-x64.exe) · [完整主题 ZIP](https://github.com/qingji-love/Lumi-Kiyohime/releases/download/v1.1.0-kiyohime/Lumi-Kiyohime-Complete-1.1.0.zip) · [视频与安装指南](https://github.com/qingji-love/Lumi-Kiyohime)
+修复选择完整主题包后没有弹出确认框的问题。原有 1.1.0 主题 ZIP 可继续使用。
+
+[适配版安装包](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.1-kiyohime/Lumi-1.1.1-Kiyohime-Setup-x64.exe) · [完整主题 ZIP](https://github.com/qingji-love/Lumi-Kiyohime/releases/download/v1.1.0-kiyohime/Lumi-Kiyohime-Complete-1.1.0.zip) · [视频与安装指南](https://github.com/qingji-love/Lumi-Kiyohime)
 
 1. 退出管家并安装适配版。首次运行仍使用原有银河余音或你之前的主题。
 2. 打开「换肤与角色 → 导入主题」，选择下载好的完整 ZIP 并确认。约需 1 GB 空闲空间，保留原压缩包，勿重新打包。管家会自动重启。
@@ -47,7 +49,7 @@
 
 ## 在 Windows 上运行源码
 
-准备 .NET 8 SDK。推荐下载 [完整源码与素材](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-Desktop-1.1.0-full.zip) 并解压。若使用 Git 克隆或 GitHub 自动生成的源码包，请从完整包复制 Nocturne-VI.mp4 到 Assets 目录。
+准备 .NET 8 SDK。推荐下载 [原版 1.1.0 素材来源](https://github.com/qingji-love/Lumi-Desktop/releases/download/v1.1.0/Lumi-Desktop-1.1.0-full.zip) 并解压。若使用 Git 克隆或 GitHub 自动生成的源码包，请从完整包复制 Nocturne-VI.mp4 到 Assets 目录。
 
 在 PowerShell 中运行：
 

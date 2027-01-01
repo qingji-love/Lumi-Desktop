@@ -198,7 +198,7 @@ sealed partial class Nest {
         appearance=person;if(sources)nightSea=AtNight();refreshHand?.Invoke();
         TaskLoad.ManagerName=person.Brand;processes?.RefreshName?.Invoke();
         brandText.Text=person.Brand;brandText.ToolTip=person.Brand;
-        Title=person.Brand+" · "+(person.Title=="LUMI"?"银河余音":SeaTitle)+"  1.1.0";
+        Title=person.Brand+" · "+(person.Title=="LUMI"?"银河余音":SeaTitle)+"  1.1.1";
         chatButton.ToolTip="和"+person.Name+"聊聊";
         W.Automation.AutomationProperties.SetName(chatButton,(string)chatButton.ToolTip);
         coverText.Text=SeaTitle;

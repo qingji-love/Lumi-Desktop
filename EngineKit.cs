@@ -16,7 +16,7 @@ static class EngineKit{
  }
  public static async Task<string> Updates(){
   using var h=new HttpClient{Timeout=TimeSpan.FromSeconds(15)};
-  h.DefaultRequestHeaders.UserAgent.ParseAdd("Lumi/1.1.0");
+  h.DefaultRequestHeaders.UserAgent.ParseAdd("Lumi/1.1.1");
   async Task<string> Read(string endpoint,string key){
    using var j=System.Text.Json.JsonDocument.Parse(await h.GetStringAsync("https://api.github.com/repos/"+endpoint));
    return j.RootElement.GetProperty(key).GetString();

@@ -42,7 +42,7 @@ sealed partial class Pet {
   }
   petSkin=skin;
   speech?.ApplyCompanion(skin);
-  Text=$"{skin.Brand} · {skin.Name}的小窝 V1.1.0";
+  Text=$"{skin.Brand} · {skin.Name}的小窝 V1.1.1";
   tray.Text=$"{skin.Name}的小窝 · 双击打开{skin.Brand}";
  }
  void Configure(){

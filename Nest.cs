@@ -187,7 +187,8 @@ sealed partial class Nest:W.Window{
  public bool ShowRisk(RiskHit hit){if(!clean.Import(hit))return false;Navigate("clean");return true;}
  readonly Rescue drivers=new();
  public Health ActiveHealth=>!home && At<U.ContentControl>("host").Content is Health or Processes?health:null;
- public bool Moving=>files.Busy||filing.Working||repair.Working||savingSkin;
+ bool OtherTaskRunning=>files.Busy||filing.Working||repair.Working;
+ public bool Moving=>OtherTaskRunning||savingSkin;
  public void Navigate(string id){
   if(detailLayer!=null){
    if(current==id)return;

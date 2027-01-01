@@ -30,7 +30,7 @@ sealed partial class Pet : Form {
  int previousX;
  bool nearBefore,headPress;
  readonly bool verify=Environment.GetCommandLineArgs().Contains("--verify"); int frames; bool pushed; bool intro; bool reported; public Pet(){
-  Text="小龙娘 · 龙龙的小窝 V1.1.0";FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;
+  Text="小龙娘 · 龙龙的小窝 V1.1.1";FormBorderStyle=FormBorderStyle.None;StartPosition=FormStartPosition.Manual;
   ShowInTaskbar=false;TopMost=true;AutoScaleMode=AutoScaleMode.None;DoubleBuffered=false;
   PopupWatch.Start();InitNest();
   MouseDown+=(_,e)=>{if(e.Button==MouseButtons.Left){EndFun();Capture=true;held=true;moved=false;down=Cursor.Position;origin=Location;previousX=down.X;pressedAt=life.T;headPress=e.Y<Height*.62;}};

@@ -66,7 +66,9 @@ sealed partial class Nest {
   }
   themeCache.Clear();
  }
+ bool CanContinueThemeImport=>IsLoaded&&editing!=null&&!OtherTaskRunning;
  async void ImportTheme(){
+  if(Moving)return;
   var dialog=new Microsoft.Win32.OpenFileDialog{Title="整套换肤",Filter="主题包|*.lumiskin;*.zip"};
   if(dialog.ShowDialog(this)!=true)return;
   var temp=Path.Combine(Path.GetTempPath(),"LumiTheme-"+Guid.NewGuid().ToString("N"));
@@ -74,7 +76,7 @@ sealed partial class Nest {
   ClosePetStage();savingSkin=true;sheet.IsEnabled=false;sourceNote.Text="正在检查主题素材…";
   try{
    if(await Task.Run(()=>KiyohimeRuntime.IsBundle(file))){
-    if(!IsLoaded||editing==null||Moving)return;
+    if(!CanContinueThemeImport)return;
     if(W.MessageBox.Show("清姬主题专属定制 · 包含昼夜壁纸、折扇、语音与互动桌宠。应用后管家将自动重启，当前未保存的预览会关闭。可随时切回原主题。","清姬 · 浮光海风",W.MessageBoxButton.OKCancel)!=W.MessageBoxResult.OK)return;
     sourceNote.Text="正在校验并安装清姬专属资源…";
     await Task.Run(()=>KiyohimeRuntime.Install(file));

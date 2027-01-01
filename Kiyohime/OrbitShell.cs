@@ -75,7 +75,7 @@ sealed partial class Nest {
     static M.LinearGradientBrush Gradient(string a,string b,bool down=false)=>
         new(Brush(a).Color,Brush(b).Color,down?90:0);
     void SetupShell(){
-        Title="小龙娘管家 · 银河余音  1.1.0";
+        Title="小龙娘管家 · 银河余音  1.1.1";
         using(var logo=typeof(Nest).Assembly.GetManifestResourceStream("Lumi.dragon.png")){
             var icon=new M.Imaging.BitmapImage();
             icon.BeginInit();icon.StreamSource=logo;icon.CacheOption=M.Imaging.BitmapCacheOption.OnLoad;

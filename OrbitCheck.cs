@@ -119,6 +119,9 @@ sealed partial class Nest {
         RevealBack();await Task.Delay(190);Click(exitPure);Require(!pure&&WantsOverview,"Clickable Esc");
         Pure(true);Back();Require(!pure,"Keyboard return");
         Click(skinButton);await Capture("wardrobe");
+        savingSkin=true;
+        try{Require(Moving&&CanContinueThemeImport,"Import can continue while close and duplicate imports are blocked");}
+        finally{savingSkin=false;}
         Require(wardrobe.IsVisible&&portrait.Source!=null&&editing.People.Count==2&&appearance.Signatures().Length==20,"Built-in companions");
         var originalBrand=appName.Text;
         appName.Text="星轨管家";
